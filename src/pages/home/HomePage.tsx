@@ -1,7 +1,8 @@
 import { buttonVariants } from '@heroui/react'
-import { Mail, Users } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { motion } from 'motion/react'
 import { site } from '@/app/site'
+import { QqGroupButton } from '@/components/QqGroupButton'
 import { SiteFooter } from '@/components/SiteFooter'
 import { BrandMark } from './BrandMark'
 import { ProductMenu } from './ProductMenu'
@@ -40,15 +41,7 @@ export function HomePage() {
             <Mail className="size-4" />
             {site.email}
           </a>
-          <a
-            href={site.qqGroupUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonVariants({ size: 'lg', variant: 'tertiary' })}
-          >
-            <Users className="size-4" />
-            QQ 群 {site.qqGroup}
-          </a>
+          <QqGroupButton />
         </motion.div>
       </main>
       <SiteFooter />

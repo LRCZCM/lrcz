@@ -1,11 +1,14 @@
 // LCML 公开发布仓库（不含源码）：安装包、反馈、更新日志与使用手册都在这里
-export const GITHUB_URL = 'https://github.com/LRCZCM/LCML-release'
+const REPOSITORY = 'LRCZCM/LCML-release'
+export const GITHUB_URL = `https://github.com/${REPOSITORY}`
 export const DOWNLOAD_URL = `${GITHUB_URL}/releases/latest`
 export const FEEDBACK_URL = `${GITHUB_URL}/issues/new/choose`
 
 // 第三方 GitHub 代理（gh-proxy.org），国内连不上 GitHub 时用；失效时改这里
 const PROXY = 'https://gh-proxy.org/'
-const RAW = 'https://raw.githubusercontent.com/LRCZCM/LCML-release/main/'
+const RAW = `https://raw.githubusercontent.com/${REPOSITORY}/main/`
+const RELEASES_API = `https://api.github.com/repos/${REPOSITORY}/releases`
+const RELEASES_PAGE_SIZE = 100
 // GitHub 与代理同时请求，谁快用谁
 const SOURCES = [RAW, PROXY + RAW]
 // 连不上时常常不立刻报错，超时就算失败
@@ -43,4 +46,63 @@ export async function fetchReleaseFile(path: string) {
   )
   fastest = result.base
   return result
+}
+
+function readDownloadPage(data: unknown) {
+  if (!Array.isArray(data)) throw new Error('GitHub 发行版列表格式有误')
+
+  const releases: unknown[] = data
+  let downloads = 0
+  for (const release of releases) {
+    if (
+      !release ||
+      typeof release !== 'object' ||
+      !('assets' in release) ||
+      !Array.isArray(release.assets)
+    ) {
+      throw new Error('GitHub 发行版附件列表格式有误')
+    }
+
+    const assets: unknown[] = release.assets
+    for (const asset of assets) {
+      if (
+        !asset ||
+        typeof asset !== 'object' ||
+        !('name' in asset) ||
+        typeof asset.name !== 'string'
+      ) {
+        throw new Error('GitHub 发行版附件缺少有效文件名')
+      }
+      if (!/^LCML-.*\.exe$/.test(asset.name)) continue
+      if (
+        !('download_count' in asset) ||
+        typeof asset.download_count !== 'number' ||
+        !Number.isSafeInteger(asset.download_count) ||
+        asset.download_count < 0
+      ) {
+        throw new Error('GitHub 安装包缺少有效下载次数')
+      }
+      downloads += asset.download_count
+    }
+  }
+  return { releases: releases.length, downloads }
+}
+
+async function fetchDownloadPages(base: string, signal: AbortSignal) {
+  const sourceSignal = AbortSignal.any([signal, AbortSignal.timeout(TIMEOUT)])
+  let total = 0
+  for (let page = 1; ; page++) {
+    const path = `?per_page=${RELEASES_PAGE_SIZE}&page=${page}`
+    const { text } = await fetchFrom(base, path, sourceSignal)
+    const { releases, downloads } = readDownloadPage(JSON.parse(text))
+    total += downloads
+    if (releases < RELEASES_PAGE_SIZE) return total
+  }
+}
+
+export function fetchDownloadCount(signal: AbortSignal) {
+  return fetchDownloadPages(PROXY + RELEASES_API, signal).catch(() => {
+    signal.throwIfAborted()
+    return fetchDownloadPages(RELEASES_API, signal)
+  })
 }

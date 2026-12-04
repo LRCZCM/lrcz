@@ -1,14 +1,32 @@
 import { Button, buttonVariants, Card } from '@heroui/react'
-import { Activity, ArrowUpRight, Box, Download, Layers, RefreshCw, Search, Zap } from 'lucide-react'
+import {
+  Activity,
+  ArrowUpRight,
+  BookOpen,
+  Box,
+  Download,
+  Layers,
+  RefreshCw,
+  Search,
+  Zap,
+} from 'lucide-react'
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import lcmlIcon from '@/assets/lcml-icon.svg'
 import { site } from '@/app/site'
+import { QqGroupButton } from '@/components/QqGroupButton'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ChangelogSection } from './ChangelogSection'
 import { DemoSection } from './DemoSection'
-import { DOWNLOAD_URL, downloadUrl, FEEDBACK_URL, GITHUB_URL, proxyDownloadUrl } from './release'
+import {
+  DOWNLOAD_URL,
+  downloadUrl,
+  FEEDBACK_URL,
+  fetchDownloadCount,
+  GITHUB_URL,
+  proxyDownloadUrl,
+} from './release'
 import { useChangelog } from './useChangelog'
 
 const features = [
@@ -58,6 +76,18 @@ function DownloadButton({ href, variant, children }: DownloadButtonProps) {
 
 export function LcmlPage() {
   const changelog = useChangelog()
+  const [downloadCount, setDownloadCount] = useState<number | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void fetchDownloadCount(controller.signal)
+      .catch(() => null)
+      .then((count) => {
+        if (!controller.signal.aborted) setDownloadCount(count)
+      })
+    return () => controller.abort()
+  }, [])
+
   const latest = changelog.state.status === 'done' ? changelog.state.releases[0].version : null
   // 读不到更新日志就不知道最新版本号，改为跳转 GitHub 发布页
   const directDownload = latest
@@ -84,9 +114,14 @@ export function LcmlPage() {
           <a href="#changelog" className="transition-colors hover:text-foreground max-sm:hidden">
             更新日志
           </a>
-          <Link to="/lcml/manual" className="transition-colors hover:text-foreground">
-            使用手册
-          </Link>
+          <a
+            href={GITHUB_URL}
+            {...external}
+            className="inline-flex items-center gap-1 transition-colors hover:text-foreground"
+          >
+            GitHub
+            <ArrowUpRight className="size-3.5" />
+          </a>
           <a
             href={FEEDBACK_URL}
             {...external}
@@ -123,17 +158,17 @@ export function LcmlPage() {
               <Zap className="size-4" />
               国内加速下载
             </DownloadButton>
-            <a
-              href={GITHUB_URL}
-              {...external}
-              className={buttonVariants({ size: 'lg', variant: 'tertiary' })}
-            >
-              GitHub
-              <ArrowUpRight className="size-4" />
-            </a>
+            <Link to="/lcml/manual" className={buttonVariants({ size: 'lg', variant: 'tertiary' })}>
+              <BookOpen className="size-4" />
+              使用手册
+            </Link>
+            <QqGroupButton />
           </span>
           <small className="text-[13px] text-muted">
             {latest && `${latest} · `}Windows 10 / 11 · 免安装
+            <span aria-live="polite" className="whitespace-nowrap">
+              {downloadCount !== null && ` · 已下载 ${downloadCount.toLocaleString('zh-CN')} 次`}
+            </span>
           </small>
         </motion.div>
       </section>
