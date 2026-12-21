@@ -124,7 +124,7 @@ org.gradle.java.installations.auto-download=false
 - 流水线定义选 Pipeline script from SCM：Git，仓库 `git@github.com:LRCZCM/lrcz.git`，凭据 `github-lrczcm-ssh`，分支 `*/main`，脚本路径 `Jenkinsfile`，勾选轻量级检出。
 - 其余（关注两个手册仓库、检查、部署）都写在仓库的 [Jenkinsfile](../../Jenkinsfile) 里。
 
-**插件**：新建文件夹 `LcPlugins`，其中每个插件一个流水线任务，任务名即插件目录名（`plugins/<插件名>`，现有 `LcInputLib`、`LcToolBelt`）：
+**插件**：新建文件夹 `LcPlugins`，其中每个插件一个流水线任务，任务名即插件目录名（`plugins/<插件名>`，现有 `LcInputLib`、`LcToolBelt`、`LcUI`、`LcChat`、`LcMenu`、`LcHud`、`LcLobby`、`LcSidebar`、`LcShop`）：
 
 - “GitHub project”与触发器同上（地址 `https://github.com/LRCZCM/LcPlugins/`）。
 - Pipeline script from SCM：仓库 `git@github.com:LRCZCM/LcPlugins.git`，凭据 `github-lrczcm-ssh`，分支 `*/main`，脚本路径 `Jenkinsfile`，轻量级检出。
