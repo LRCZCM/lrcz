@@ -1,21 +1,7 @@
-import {
-  ArrowRightLeft,
-  Box,
-  Check,
-  Download,
-  House,
-  Minus,
-  Play,
-  Shirt,
-  Square,
-  Wrench,
-  X,
-} from 'lucide-react'
+import { Check, ChevronUp, Minus, Play, Square, X } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import headMe from '../assets/head-me.png'
 import type { DemoState, Page } from './state'
-import { ic } from './tokens'
-import { Panel } from './ui'
 
 // 标题栏：左侧产品名，居中灵动岛，右侧窗口按钮
 export function TitleBar({ state }: { state: DemoState }) {
@@ -79,13 +65,15 @@ function Island({ state }: { state: DemoState }) {
   )
 }
 
+// 底部导航与真实启动器一致：纯文字七项（顺序即导航顺序），选中胶囊为浅色透镜
 const navItems = [
-  { page: 'home', label: '主页', Icon: House, demo: 'nav-home' },
-  { page: 'instances', label: '实例', Icon: Box, demo: 'nav-instances' },
-  { page: 'download', label: '下载', Icon: Download, demo: 'nav-download' },
-  { page: 'skins', label: '皮肤', Icon: Shirt, demo: 'nav-skins' },
-  { page: 'tools', label: '工具', Icon: Wrench, demo: 'nav-tools' },
-  { page: 'settings', label: '设置', Icon: ArrowRightLeft, demo: 'nav-settings' },
+  { page: 'home', label: '主页', demo: 'nav-home' },
+  { page: 'instances', label: '实例', demo: 'nav-instances' },
+  { page: 'download', label: '下载', demo: 'nav-download' },
+  { page: 'skins', label: '皮肤', demo: 'nav-skins' },
+  { page: 'tools', label: '工具', demo: 'nav-tools' },
+  { page: 'multiplayer', label: '联机', demo: 'nav-multiplayer' },
+  { page: 'settings', label: '设置', demo: 'nav-settings' },
 ]
 
 function navOf(page: Page) {
@@ -96,50 +84,64 @@ function navOf(page: Page) {
 export function BottomBar({ state }: { state: DemoState }) {
   const active = navOf(state.page)
   const navRef = useRef<HTMLDivElement>(null)
-  const [pill, setPill] = useState({ left: 0, width: 0 })
+  const [pill, setPill] = useState({ left: 0, top: 0, width: 0, height: 0 })
 
   // 选中块按选中项的布局位置滑动（不受外层缩放影响）
   useLayoutEffect(() => {
     const item = navRef.current!.querySelector<HTMLElement>(`[data-page="${active}"]`)!
-    setPill({ left: item.offsetLeft, width: item.offsetWidth })
+    setPill({
+      left: item.offsetLeft,
+      top: item.offsetTop,
+      width: item.offsetWidth,
+      height: item.offsetHeight,
+    })
   }, [active])
 
   return (
-    <Panel className="absolute inset-x-3 bottom-2.5 z-[3] flex h-[60px] items-center px-2">
-      <div ref={navRef} className="relative flex gap-0.5">
+    <div className="absolute inset-x-3 bottom-2.5 z-[3] flex items-center justify-between">
+      <div
+        ref={navRef}
+        className="relative flex gap-1 rounded-full border border-(--lm-rim) bg-(--lm-panel) p-1 backdrop-blur-2xl backdrop-saturate-150"
+        style={{ boxShadow: 'var(--lm-panel-glow), var(--lm-panel-shadow)' }}
+      >
         <span
-          className="absolute h-10 rounded-full bg-(--lm-primary) transition-[left,width,background-color] duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
+          className="absolute rounded-full bg-(--lm-navpill) shadow-[0_2px_8px_rgba(15,23,42,0.10)] transition-[left,top,width,height,background-color] duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
           style={pill}
         />
-        {navItems.map(({ page, label, Icon, demo }) => (
+        {navItems.map(({ page, label, demo }) => (
           <span
             key={page}
             data-page={page}
             data-demo={demo}
-            className={`relative flex h-10 items-center gap-[7px] rounded-full px-3.5 text-[13px] transition-colors duration-300 ${page === active ? 'text-(--lm-on-primary)' : 'text-(--lm-text2)'}`}
+            className={`relative flex h-11 items-center rounded-full px-5 text-sm font-semibold whitespace-nowrap transition-colors duration-300 ${page === active ? 'text-(--lm-text)' : 'text-(--lm-text2)'}`}
           >
-            <Icon {...ic} />
             {label}
           </span>
         ))}
       </div>
-      <div className="ml-auto flex h-11 items-center gap-2.5 rounded-[14px] pr-2.5 pl-1.5">
-        <span className="size-8 overflow-hidden rounded-lg bg-(--lm-default)">
-          <img
-            src={headMe}
-            alt=""
-            className={`size-full transition-opacity duration-300 [image-rendering:pixelated] ${state.account ? 'opacity-100' : 'opacity-0'}`}
-          />
-        </span>
-        <span className="leading-tight">
-          <b className="block text-sm">{state.account ? 'LRCZCM' : '添加账号'}</b>
-          <small className="text-xs text-(--lm-text2)">
-            {state.account ? '离线账号' : '还没有账号'}
-          </small>
-        </span>
+      <div className="flex items-center gap-3">
+        <div
+          className="flex h-11 items-center gap-2.5 rounded-full border border-(--lm-rim) bg-(--lm-panel) pr-3 pl-1.5 backdrop-blur-2xl backdrop-saturate-150"
+          style={{ boxShadow: 'var(--lm-panel-glow), var(--lm-panel-shadow)' }}
+        >
+          <span className="size-8 overflow-hidden rounded-lg bg-(--lm-default)">
+            <img
+              src={headMe}
+              alt=""
+              className={`size-full transition-opacity duration-300 [image-rendering:pixelated] ${state.account ? 'opacity-100' : 'opacity-0'}`}
+            />
+          </span>
+          <span className="leading-tight">
+            <b className="block text-sm">{state.account ? 'LRCZCM' : '添加账号'}</b>
+            <small className="block text-[11px] text-(--lm-text2)">
+              {state.account ? '离线账号' : '还没有账号'}
+            </small>
+          </span>
+          <ChevronUp className="size-4 text-(--lm-text2)" strokeWidth={1.6} />
+        </div>
+        <LaunchButton state={state} />
       </div>
-      <LaunchButton state={state} />
-    </Panel>
+    </div>
   )
 }
 
@@ -148,7 +150,7 @@ function LaunchButton({ state }: { state: DemoState }) {
   return (
     <span
       data-demo="launch"
-      className={`relative ml-2.5 grid h-11 w-[180px] place-items-center overflow-hidden rounded-full transition-[background-color,opacity] duration-300 ${launch === 'running' ? 'bg-(--lm-success) text-white' : 'bg-(--lm-primary) text-(--lm-on-primary)'} ${launch === 'disabled' ? 'opacity-40' : ''}`}
+      className={`relative grid h-[52px] w-[176px] shrink-0 place-items-center overflow-hidden rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),0_8px_22px_rgba(15,23,42,0.12)] transition-[background-color,opacity] duration-300 ${launch === 'running' ? 'bg-(--lm-success) text-white' : 'bg-(--lm-primary) text-(--lm-on-primary)'} ${launch === 'disabled' ? 'opacity-40' : ''}`}
     >
       {launch === 'preparing' && (
         <i

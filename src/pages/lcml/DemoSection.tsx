@@ -55,8 +55,7 @@ export function DemoSection() {
         })}
       </div>
       <p className="mt-6 text-center text-xs leading-relaxed text-muted">
-        以上动画为网页模拟的界面示意，并非软件实际画面，部分图标与细节会有出入。LCML 基于 JavaFX
-        开发。
+        以上动画为网页模拟的界面示意，并非软件实际画面，部分图标与细节会有出入。
       </p>
     </div>
   )

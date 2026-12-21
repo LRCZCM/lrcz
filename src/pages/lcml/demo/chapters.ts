@@ -190,11 +190,15 @@ export const chapters: Chapter[] = [
       await d.click('nav-settings')
       d.set({ page: 'settings' })
       await d.wait(800)
-      for (const theme of ['dusk', 'night', 'meadow'] as const) {
-        await d.click(`preset-${theme}`)
-        d.set({ theme })
-        await d.wait(theme === 'meadow' ? 400 : 1300)
-      }
+      await d.click('scheme-dark', 650)
+      d.set({ scheme: 'dark' })
+      await d.wait(1300)
+      await d.click('accent-purple', 650)
+      d.set({ accent: 'purple' })
+      await d.wait(900)
+      await d.click('bg-image', 650)
+      d.set({ background: 'image' })
+      await d.wait(1200)
       await d.click('nav-home')
       d.set({ page: 'home' })
     },

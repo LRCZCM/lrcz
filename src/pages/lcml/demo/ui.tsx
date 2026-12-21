@@ -6,7 +6,7 @@ export function Btn({ children, primary, demo, className = '' }: BtnProps) {
   return (
     <span
       data-demo={demo}
-      className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] whitespace-nowrap ${primary ? 'bg-(--lm-primary) text-(--lm-on-primary)' : 'bg-(--lm-default)'} ${className}`}
+      className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] whitespace-nowrap ${primary ? 'bg-(--lm-primary) text-(--lm-on-primary) shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_14px_rgba(15,23,42,0.12)]' : 'bg-(--lm-default) shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)]'} ${className}`}
     >
       {children}
     </span>
@@ -24,16 +24,22 @@ export function IconBtn({ children, demo }: { children: ReactNode; demo?: string
   )
 }
 
-type SegProps = { items: string[]; active: number; demo?: (index: number) => string | undefined }
+type SegProps = {
+  items: string[]
+  active: number
+  // 设置页的分段选择：选中项是主题色淡染 + 主色文字（其余分段是白色胶囊）
+  tinted?: boolean
+  demo?: (index: number) => string | undefined
+}
 
-export function Seg({ items, active, demo }: SegProps) {
+export function Seg({ items, active, tinted, demo }: SegProps) {
   return (
     <span className="inline-flex shrink-0 rounded-full bg-(--lm-default) p-[3px] text-[13px]">
       {items.map((item, i) => (
         <span
           key={item}
           data-demo={demo?.(i)}
-          className={`grid h-[26px] place-items-center rounded-full px-3.5 whitespace-nowrap transition-colors duration-200 ${i === active ? 'bg-(--lm-seg) shadow-sm' : 'text-(--lm-text2)'}`}
+          className={`grid h-[26px] place-items-center rounded-full px-3.5 whitespace-nowrap transition-colors duration-200 ${i === active ? (tinted ? 'bg-[color-mix(in_srgb,var(--lm-primary)_16%,transparent)] font-medium text-(--lm-primary)' : 'bg-(--lm-seg) shadow-sm') : 'text-(--lm-text2)'}`}
         >
           {item}
         </span>
@@ -58,7 +64,8 @@ export function Switch({ on, demo }: { on: boolean; demo?: string }) {
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-3xl bg-(--lm-panel) shadow-[0_2px_10px_rgba(0,0,0,0.1)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-500 ${className}`}
+      className={`rounded-[28px] border border-(--lm-rim) bg-(--lm-panel) backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-500 ${className}`}
+      style={{ boxShadow: 'var(--lm-panel-glow), var(--lm-panel-shadow)' }}
     >
       {children}
     </div>
@@ -67,7 +74,9 @@ export function Panel({ children, className = '' }: { children: ReactNode; class
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-3xl bg-(--lm-card) shadow-[0_1px_3px_rgba(0,0,0,0.08)] ${className}`}>
+    <div
+      className={`rounded-3xl border border-(--lm-sep) bg-(--lm-card) shadow-[0_2px_10px_rgba(15,23,42,0.05)] ${className}`}
+    >
       {children}
     </div>
   )

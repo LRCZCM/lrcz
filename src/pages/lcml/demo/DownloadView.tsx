@@ -28,15 +28,17 @@ import { Btn, Card, Field, Group, IconBtn, Panel, Pixel, Seg, Tile } from './ui'
 
 const categories = [
   { group: '游戏' },
-  { id: 'version', label: '新建实例', Icon: Box },
+  { id: 'version', label: '新建实例', Icon: Box, color: '#3d9b4f' },
   { group: '资源' },
-  { id: 'modpack', label: '整合包', Icon: Archive },
-  { id: 'mod', label: '模组', Icon: Puzzle },
-  { id: 'shader', label: '光影包', Icon: Sun },
-  { id: 'resourcepack', label: '资源包', Icon: ImageIcon },
-  { id: 'datapack', label: '数据包', Icon: Database },
-  { id: 'world', label: '地图', Icon: MapIcon },
-  { id: 'favorites', label: '收藏', Icon: Star },
+  { id: 'modpack', label: '整合包', Icon: Archive, color: '#b45309' },
+  { id: 'mod', label: '模组', Icon: Puzzle, color: '#2f7fd0' },
+  { id: 'shader', label: '光影包', Icon: Sun, color: '#7c3aed' },
+  { id: 'resourcepack', label: '资源包', Icon: ImageIcon, color: '#3d9b4f' },
+  { id: 'datapack', label: '数据包', Icon: Database, color: '#0e7490' },
+  { id: 'world', label: '地图', Icon: MapIcon, color: '#44403c' },
+  { group: '我的' },
+  { id: 'favorites', label: '收藏', Icon: Star, color: '#d97706' },
+  { id: 'tasks', label: '任务', Icon: List, color: '#2f7fd0' },
 ]
 
 // 下载页：左侧分类，右侧为新建实例或资源搜索
@@ -56,17 +58,18 @@ export function DownloadView({ state }: { state: DemoState }) {
             <span
               key={c.id}
               data-demo={`category-${c.id}`}
-              className={`flex h-[34px] items-center gap-2 rounded-[14px] px-3 transition-colors duration-200 ${state.category === c.id ? 'bg-(--lm-default)' : 'text-(--lm-text2)'}`}
+              className={`flex h-[34px] items-center gap-2 rounded-[14px] px-2.5 transition-colors duration-200 ${state.category === c.id ? 'bg-[color-mix(in_srgb,var(--lm-primary)_14%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--lm-primary)_38%,transparent)]' : 'text-(--lm-text2)'}`}
             >
-              <c.Icon {...ic} />
+              <span
+                className="grid size-[26px] shrink-0 place-items-center rounded-lg text-white"
+                style={{ background: c.color }}
+              >
+                <c.Icon className="size-3.5" strokeWidth={1.8} />
+              </span>
               {c.label}
             </span>
           ),
         )}
-        <span className="mt-auto flex h-[34px] items-center gap-2 px-3 text-(--lm-text2)">
-          <List {...ic} />
-          任务
-        </span>
       </Panel>
       {state.category === 'version' ? <Versions state={state} /> : <Resources state={state} />}
     </div>
@@ -138,6 +141,8 @@ function Versions({ state }: { state: DemoState }) {
                 安装
               </Btn>
             </div>
+            <Group className="mt-4 mb-2">实例名称</Group>
+            <Field className="w-full">{state.gameVersion}-2</Field>
             <Group className="mt-4 mb-2">加载器</Group>
             <Card className="overflow-hidden">
               {loaders.map((l, i) => {

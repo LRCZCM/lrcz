@@ -34,12 +34,12 @@ const instances = [
 
 const tabs: { id: InstanceTab; label: string }[] = [
   { id: 'overview', label: '概览' },
-  { id: 'mods', label: '模组 7' },
+  { id: 'mods', label: '模组' },
   { id: 'resourcepacks', label: '资源包' },
-  { id: 'shaderpacks', label: '光影包 1' },
-  { id: 'worlds', label: '存档 1' },
-  { id: 'servers', label: '服务器 1' },
-  { id: 'screenshots', label: '截图 1' },
+  { id: 'shaderpacks', label: '光影包' },
+  { id: 'worlds', label: '存档' },
+  { id: 'servers', label: '服务器' },
+  { id: 'screenshots', label: '截图' },
   { id: 'schematics', label: '投影' },
   { id: 'settings', label: '设置' },
 ]
@@ -59,7 +59,7 @@ export function InstancesView({ state }: { state: DemoState }) {
           <ChevronDown {...ic} className="ml-auto size-4" />
         </div>
         <div className="flex gap-1.5">
-          <Field className="min-w-0 flex-1 text-(--lm-muted)">搜索实例</Field>
+          <Field className="min-w-0 flex-1 text-(--lm-muted)">搜索</Field>
           <IconBtn>
             <ArrowUpDown {...ic} />
           </IconBtn>
@@ -443,6 +443,7 @@ function Settings({ autoMemory }: { autoMemory: boolean }) {
         <SettingRow title="最大内存" hint={autoMemory ? '按可用内存与模组数自动分配' : ''} divided>
           {preset}
           <Seg
+            tinted
             items={['自动', '手动']}
             active={autoMemory ? 0 : 1}
             demo={(i) => (i ? undefined : 'memory-auto')}

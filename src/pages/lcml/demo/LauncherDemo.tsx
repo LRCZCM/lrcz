@@ -1,8 +1,6 @@
 import { motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import dusk from '../assets/dusk.jpg'
 import meadow from '../assets/meadow.jpg'
-import night from '../assets/night.jpg'
 import { chapters, type Director } from './chapters'
 import { BottomBar, TitleBar } from './Chrome'
 import { DownloadView } from './DownloadView'
@@ -10,9 +8,7 @@ import { Character, Home, Onboard, OfflineDialog } from './HomeViews'
 import { InstancesView } from './InstancesView'
 import { SettingsView, SkinsView } from './PanelViews'
 import { baseState, STAGE_HEIGHT, STAGE_WIDTH, type DemoState } from './state'
-import { themeTokens } from './tokens'
-
-const wallpapers = { meadow, dusk, night }
+import { accentVars, ambient, schemeTokens } from './tokens'
 
 type LauncherDemoProps = {
   // 从哪一章开始循环播放；换成新对象即重新开始
@@ -92,20 +88,41 @@ export function LauncherDemo({ start, onChapter }: LauncherDemoProps) {
         ref={stageRef}
         className="absolute top-0 left-0 origin-top-left overflow-hidden font-['Microsoft_YaHei_UI','Microsoft_YaHei','PingFang_SC',sans-serif] text-sm text-(--lm-text) transition-colors duration-500"
         style={{
-          ...themeTokens[state.theme],
+          ...schemeTokens[state.scheme],
+          ...accentVars(state.scheme, state.accent),
           width: STAGE_WIDTH,
           height: STAGE_HEIGHT,
           transform: `scale(${scale})`,
         }}
       >
-        {Object.entries(wallpapers).map(([theme, src]) => (
-          <img
-            key={theme}
-            src={src}
-            alt=""
-            className={`absolute inset-0 size-full object-cover transition-opacity duration-[900ms] ${state.theme === theme ? 'opacity-100' : 'opacity-0'}`}
-          />
-        ))}
+        {(['light', 'dark'] as const).map((scheme) => {
+          const look = ambient[scheme]
+          return (
+            <div
+              key={scheme}
+              className={`absolute inset-0 transition-opacity duration-[900ms] ${state.scheme === scheme ? 'opacity-100' : 'opacity-0'}`}
+              style={{ background: look.base }}
+            >
+              <span
+                className="absolute -top-[18%] -left-[8%] size-[55%] rounded-full blur-[70px]"
+                style={{ background: look.blobs[0] }}
+              />
+              <span
+                className="absolute top-[30%] right-[-12%] size-[60%] rounded-full blur-[80px]"
+                style={{ background: look.blobs[1] }}
+              />
+              <span
+                className="absolute right-[18%] -bottom-[25%] size-[50%] rounded-full blur-[70px]"
+                style={{ background: look.blobs[2] }}
+              />
+            </div>
+          )
+        })}
+        <img
+          src={meadow}
+          alt=""
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-[900ms] ${state.background === 'image' ? 'opacity-100' : 'opacity-0'}`}
+        />
         <TitleBar state={state} />
         <div className="absolute inset-x-0 top-10 bottom-[78px]">
           <Onboard shown={state.page === 'onboard'} />

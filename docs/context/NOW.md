@@ -30,6 +30,8 @@
 
 ## 近期记录
 
+- 2026-12-21：对照真实启动器前端服务截图与代码，再把演示动画的液态玻璃质感对齐：底部栏改为导航轨/账号芯片/启动按钮三个独立玻璃胶囊，面板与卡片加渐变描边和内高光，设置与侧栏选中态改主题色淡染，下载分类图标改彩色方块，皮肤页宽臂/纤细胶囊浮到人物头顶。
+- 2026-12-21：LCML 产品页演示动画对齐现行 Web 界面：底部导航改为纯文字七项（含“联机”）、选中胶囊改为浅色透镜；默认背景由三张壁纸改为动态环境光（图片背景保留一章内切换）、“原野/暮色/夜幕”预设改为颜色模式（浅/深）+ 系统主题色板 + 背景三选；离线账号对话框 UUID 收进“高级选项”；实例页签去掉计数、下载页“任务”归入“我的”分组；删去演示下方“基于 JavaFX 开发”说明。
 - 2026-11-17：重测服务器网络，`github.com` 与 `api.github.com` 的 HTTPS 已可直连，只有 `raw.githubusercontent.com` 仍不通；npm 官方源与 npmmirror 可用，Docker Hub 直连不通（已配镜像）。网站自动部署方案见待定事项，待用户定。
 - 2026-11-17：网站自动部署按 Jenkins 方案实施（用户确认，部署前跑完整 `npm run check`）。`vite.config.ts` 改为经 `api.github.com` 读文件；新增 `Jenkinsfile`；服务器 Jenkins 装 Node 24（`$JENKINS_HOME/tools/node-24`），新建任务 `lrcz-website`（复用凭据 `github-lcplugins` 作 `GITHUB_TOKEN`），部署经 `docker cp` 到 OpenResty 容器，上一版留 `index.prev`。已在服务器按同样步骤试构建、试部署成功；待推送 Jenkinsfile 与配置 Webhook 后实测自动触发，测过再写入 DECISIONS“部署”。
 - 2026-11-18：服务器上 git 走 HTTPS 连 github.com 会卡住，网站任务改用 SSH 拉取。按用户要求，Jenkins 拉取全部仓库（lrcz、LCML-release、LcPlugins 及两个插件任务）统一用 LRCZCM 账号的 SSH 密钥（凭据 `github-lrczcm-ssh`，取自服务器 `/root/.ssh/id_ed25519`），删除原 LcPlugins 部署密钥凭据 `github-lcplugins-ssh`；插件任务配置改前备份为 `config.xml.bak-20261118`。插件列表每行加“下载最新版”“历史版本”按钮。

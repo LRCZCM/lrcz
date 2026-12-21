@@ -2,8 +2,11 @@
 export const STAGE_WIDTH = 1100
 export const STAGE_HEIGHT = 660
 
-export type Page = 'onboard' | 'home' | 'instances' | 'download' | 'skins' | 'settings'
-export type Theme = 'meadow' | 'dusk' | 'night'
+export type Page =
+  'onboard' | 'home' | 'instances' | 'download' | 'skins' | 'multiplayer' | 'settings'
+export type Scheme = 'light' | 'dark'
+export type AccentId = 'mono' | 'blue' | 'purple' | 'pink' | 'orange' | 'green'
+export type Background = 'ambient' | 'image'
 export type InstanceTab =
   | 'overview'
   | 'mods'
@@ -20,7 +23,9 @@ export type Task = { label: string; progress: number; done: boolean }
 
 export type DemoState = {
   page: Page
-  theme: Theme
+  scheme: Scheme
+  accent: AccentId
+  background: Background
   account: boolean
   dialog: boolean
   playerName: string
@@ -43,10 +48,12 @@ export type DemoState = {
   detail: boolean
 }
 
-// 每章开始时都从这个状态出发：已登录、主页、原野外观
+// 每章开始时都从这个状态出发：已登录、主页、浅色默认外观（跟随系统取浅色、单色主题色、环境光背景）
 export const baseState: DemoState = {
   page: 'home',
-  theme: 'meadow',
+  scheme: 'light',
+  accent: 'mono',
+  background: 'ambient',
   account: true,
   dialog: false,
   playerName: '',

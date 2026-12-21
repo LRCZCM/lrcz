@@ -1,4 +1,4 @@
-import { ArrowRightLeft } from 'lucide-react'
+import { ArrowRightLeft, ChevronDown, X } from 'lucide-react'
 import type { ReactNode } from 'react'
 import fabric from '../assets/fabric.png'
 import meBig from '../assets/me-big.png'
@@ -38,10 +38,10 @@ export function Onboard({ shown }: { shown: boolean }) {
           <b className="text-sm">{step.title}</b>
           <span className="text-xs text-(--lm-text2)">{step.text}</span>
           {i === 0 && (
-            <span className="mt-2.5 flex gap-2">
+            <span className="mt-2.5 flex flex-wrap gap-2">
               <Btn primary>正版登录</Btn>
-              <Btn demo="add-offline">添加离线账号</Btn>
               <Btn>第三方登录</Btn>
+              <Btn demo="add-offline">添加离线账号</Btn>
             </span>
           )}
         </div>
@@ -132,8 +132,11 @@ export function OfflineDialog({ state }: { state: DemoState }) {
         className={`absolute inset-0 z-20 bg-black/40 transition-opacity duration-200 ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       />
       <div
-        className={`absolute top-1/2 left-1/2 z-20 w-[400px] -translate-x-1/2 rounded-3xl bg-(--lm-overlay) p-6 shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-[opacity,transform] duration-300 ${open ? '-translate-y-1/2 opacity-100' : 'pointer-events-none -translate-y-[46%] scale-[0.96] opacity-0'}`}
+        className={`absolute top-1/2 left-1/2 z-20 w-[440px] -translate-x-1/2 rounded-3xl bg-(--lm-overlay) p-6 shadow-[0_8px_24px_rgba(0,0,0,0.25)] transition-[opacity,transform] duration-300 ${open ? '-translate-y-1/2 opacity-100' : 'pointer-events-none -translate-y-[46%] scale-[0.96] opacity-0'}`}
       >
+        <span className="absolute top-4 right-4 grid size-8 place-items-center text-(--lm-text2)">
+          <X className="size-4" strokeWidth={1.6} />
+        </span>
         <h4 className="text-lg font-bold">添加离线账号</h4>
         <p className="mt-1 mb-[18px] text-xs text-(--lm-text2)">只能进入单人游戏和离线服务器</p>
         <label className="mt-3 mb-1.5 block text-[13px]">玩家名称</label>
@@ -145,9 +148,9 @@ export function OfflineDialog({ state }: { state: DemoState }) {
             (!state.nameFocused && <span className="text-(--lm-muted)">例如 Steve</span>)}
           {state.nameFocused && <i className="ml-px h-4 w-px animate-pulse bg-current" />}
         </div>
-        <label className="mt-3 mb-1.5 block text-[13px]">UUID</label>
-        <div className="flex h-8 items-center rounded-xl bg-(--lm-default) px-3 text-[13px] text-(--lm-muted)">
-          留空则按名称生成，与游戏离线模式一致
+        <div className="mt-3 flex items-center gap-1 text-sm font-medium text-(--lm-text2)">
+          <ChevronDown className="size-4" strokeWidth={1.6} />
+          高级选项
         </div>
         <div className="mt-6 flex justify-end gap-2">
           <Btn>取消</Btn>
