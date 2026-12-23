@@ -62,6 +62,7 @@ LCML 产品页在 `src/pages/lcml/`：`LcmlPage` 为页面骨架，`DemoSection`
 | `@heroui/react`、`@heroui/styles`            | 组件库与其样式、主题       |
 | `lucide-react`                               | 图标                       |
 | `motion`                                     | 动效                       |
+| `skinview3d`                                 | LCML 演示的三维皮肤渲染    |
 | `react-router`                               | 页面路由                   |
 | `marked`                                     | 解析使用手册的 Markdown    |
 | `tailwindcss`、`@tailwindcss/vite`           | 样式与其 Vite 插件         |

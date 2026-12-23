@@ -86,7 +86,7 @@ export function SkinsView({ state }: { state: DemoState }) {
       <div
         className={`absolute top-[34px] left-[830px] z-20 -translate-x-1/2 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
       >
-        <Seg items={['宽臂', '纤细']} active={0} />
+        <Seg items={['宽臂', '纤细']} active={1} />
       </div>
     </>
   )
