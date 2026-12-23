@@ -24,7 +24,7 @@ export function DemoSection() {
       <LauncherDemo start={start} onChapter={setCurrent} />
       <div
         ref={listRef}
-        className="relative -mx-4 mt-7 flex snap-x [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0"
+        className="relative -mx-4 mt-7 flex snap-x [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:overflow-visible lg:px-0"
       >
         {chapters.map((chapter) => {
           const on = chapter.id === current

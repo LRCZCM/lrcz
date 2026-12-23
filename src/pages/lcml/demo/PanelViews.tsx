@@ -37,7 +37,7 @@ export function SkinsView({ state }: { state: DemoState }) {
   return (
     <>
       <Panel
-        className={`absolute top-2 bottom-0 left-3.5 w-[548px] overflow-hidden px-4 py-3.5 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
+        className={`absolute top-0 bottom-0 left-4 w-[560px] overflow-hidden px-4 py-3.5 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
       >
         <div className="flex items-center gap-2">
           <Seg items={['皮肤', '披风']} active={0} />
@@ -57,25 +57,34 @@ export function SkinsView({ state }: { state: DemoState }) {
             </IconBtn>
           </span>
         </div>
-        <div className="mt-2.5 flex items-start gap-2 rounded-2xl bg-(--lm-card) px-3.5 py-2.5 text-xs leading-relaxed text-(--lm-text2) shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
-          <Info className="mt-px size-4 shrink-0 text-amber-600" strokeWidth={1.6} />
-          离线账号的皮肤与披风在启动游戏时由本机临时皮肤服务器提供，只有你自己看得到；多人服务器上其他玩家仍看到默认皮肤。
-        </div>
-        <div className="mt-3.5 mb-1.5 text-sm font-bold">我的皮肤</div>
-        <p className="mb-2 text-xs text-(--lm-text2)">把 PNG 皮肤拖到这里，或点击“添加皮肤”。</p>
-        <div className="grid grid-cols-4 gap-2">
-          <SkinTile id="me" name="LRCZCM" src={me} on={state.skin === 'me'} />
-        </div>
-        <div className="mt-3.5 mb-2 text-sm font-bold">默认皮肤</div>
-        <div className="grid grid-cols-4 gap-2">
-          {defaultSkins.map(([id, name, src]) => (
-            <SkinTile key={id} id={id} name={name} src={src} on={state.skin === id} />
-          ))}
+        <div className="mt-2.5 h-[414px] overflow-hidden">
+          <div
+            className={`transition-transform duration-500 ease-out ${state.skinScrolled ? '-translate-y-[230px]' : ''}`}
+          >
+            {' '}
+            <div className="flex items-start gap-2 rounded-2xl bg-(--lm-card) px-3.5 py-2.5 text-xs leading-relaxed text-(--lm-text2) shadow-[0_1px_3px_rgba(0,0,0,0.08)]">
+              <Info className="mt-px size-4 shrink-0 text-amber-600" strokeWidth={1.6} />
+              离线账号的皮肤与披风在启动游戏时由本机临时皮肤服务器提供，只有你自己看得到；多人服务器上其他玩家仍看到默认皮肤。
+            </div>
+            <div className="mt-3.5 mb-1.5 text-sm font-bold">我的皮肤</div>
+            <p className="mb-2 text-xs text-(--lm-text2)">
+              把 PNG 皮肤拖到这里，或点击“添加皮肤”。
+            </p>
+            <div className="grid grid-cols-4 gap-4">
+              <SkinTile id="me" name="LRCZCM" src={me} on={state.skin === 'me'} />
+            </div>
+            <div className="mt-3.5 mb-2 text-sm font-bold">默认皮肤</div>
+            <div className="grid grid-cols-4 gap-4">
+              {defaultSkins.map(([id, name, src]) => (
+                <SkinTile key={id} id={id} name={name} src={src} on={state.skin === id} />
+              ))}
+            </div>
+          </div>
         </div>
       </Panel>
       {/* 宽臂 / 纤细是浮在主页人物头顶的胶囊，不在抽屉工具行里 */}
       <div
-        className={`absolute top-[128px] right-[180px] z-20 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
+        className={`absolute top-[34px] left-[830px] z-20 -translate-x-1/2 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
       >
         <Seg items={['宽臂', '纤细']} active={0} />
       </div>
@@ -87,14 +96,14 @@ function SkinTile({ id, name, src, on }: { id: string; name: string; src: string
   return (
     <div
       data-demo={`skin-${id}`}
-      className={`relative flex h-[100px] flex-col items-center justify-end gap-1.5 rounded-[20px] bg-(--lm-card) pb-2.5 text-[13px] shadow-[0_1px_3px_rgba(0,0,0,0.08)] outline-2 -outline-offset-2 transition-[outline-color] duration-200 ${on ? 'outline-(--lm-primary)' : 'outline-transparent'}`}
+      className={`relative flex h-[168px] flex-col items-center justify-end gap-1.5 rounded-[20px] bg-(--lm-card) pb-2.5 text-[13px] shadow-[0_1px_3px_rgba(0,0,0,0.08)] outline-2 -outline-offset-2 transition-[outline-color] duration-200 ${on ? 'outline-(--lm-primary)' : 'outline-transparent'}`}
     >
       <em
-        className={`absolute top-2 left-2 rounded-full bg-(--lm-success)/15 px-2 text-[11px] text-(--lm-success) not-italic transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute top-2 left-2 rounded-full bg-(--lm-success) px-2 text-[11px] text-white not-italic transition-opacity duration-200 ${on ? 'opacity-100' : 'opacity-0'}`}
       >
         使用中
       </em>
-      <img src={src} alt="" className="h-[54px]" />
+      <img src={src} alt="" className="h-[120px] [image-rendering:pixelated]" />
       {name}
     </div>
   )
@@ -111,10 +120,10 @@ const sections = [
 export function SettingsView({ state }: { state: DemoState }) {
   const shown = state.page === 'settings'
   return (
-    <Panel
-      className={`absolute top-2 right-3.5 bottom-0 left-3.5 flex overflow-hidden ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
+    <div
+      className={`absolute top-0 right-4 bottom-0 left-4 flex gap-5 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
     >
-      <div className="flex w-[200px] flex-col gap-1 border-r border-(--lm-sep) p-2.5">
+      <Panel className="flex w-[200px] flex-col gap-1 p-3">
         <div className="mb-1.5 flex h-[30px] items-center gap-1.5 rounded-xl bg-(--lm-field) px-2.5 text-xs text-(--lm-muted) shadow-[inset_0_0_0_1px_var(--lm-edge)]">
           <Search className="size-3.5" strokeWidth={1.6} />
           搜索设置
@@ -133,84 +142,86 @@ export function SettingsView({ state }: { state: DemoState }) {
             {label}
           </span>
         ))}
-      </div>
-      <div className="max-w-[760px] flex-1 px-[22px] py-[18px]">
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-xl bg-[#44403c] text-white">
-            <Paintbrush className="size-[18px]" strokeWidth={1.6} />
-          </span>
-          <span className="leading-tight">
-            <h4 className="text-lg font-bold">外观</h4>
-            <small className="block text-xs text-(--lm-text2)">主题、背景与界面</small>
-          </span>
-        </div>
-        <div className="mt-4 mb-2 text-sm font-bold">主题</div>
-        <Card>
-          <Row title="颜色模式">
-            <Seg
-              tinted
-              items={['跟随系统', '浅色', '深色']}
-              active={state.scheme === 'dark' ? 2 : 1}
-              demo={(i) => ['scheme-system', 'scheme-light', 'scheme-dark'][i]}
-            />
-          </Row>
-          <Row title="主题色" divided>
-            <Dots
-              colors={ACCENTS.map((a) =>
-                a.id === 'mono'
-                  ? `linear-gradient(90deg, ${state.scheme === 'dark' ? a.dark : '#ffffff'} 50%, ${state.scheme === 'dark' ? '#2c313e' : a.light} 50%)`
-                  : state.scheme === 'dark'
-                    ? a.dark
-                    : a.light,
-              )}
-              active={ACCENTS.findIndex((a) => a.id === state.accent)}
-              demo={(i) => `accent-${ACCENTS[i].id}`}
-              custom
-            />
-          </Row>
-        </Card>
-        <p className="px-1 pt-2 text-xs text-(--lm-text2)">
-          选择“跟随系统”时，随 Windows 的深浅色自动切换。
-        </p>
-        <div className="mt-4 mb-2 text-sm font-bold">背景</div>
-        <Card>
-          <Row title="背景">
-            <Seg
-              tinted
-              items={['环境光', '图片', '系统亚克力']}
-              active={state.background === 'image' ? 1 : 0}
-              demo={(i) => ['bg-ambient', 'bg-image', 'bg-acrylic'][i]}
-            />
-          </Row>
-          {state.background === 'image' && (
-            <Row title="背景图片" divided>
-              <Btn>
-                <Folder {...ic} />
-                选择图片
-              </Btn>
-            </Row>
-          )}
-        </Card>
-        <div className="mt-4 mb-2 text-sm font-bold">面板</div>
-        <Card>
-          <Row title="面板不透明度" hint="侧栏与底部栏透出背景的程度，看不清文字时调高">
-            <span className="flex items-center gap-3">
-              <span className="relative h-1.5 w-[180px] rounded-full bg-(--lm-default)">
-                <i
-                  className="absolute inset-y-0 left-0 rounded-full bg-(--lm-primary)"
-                  style={{ width: '72%' }}
-                />
-                <i
-                  className="absolute top-1/2 h-4 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-(--lm-edge) bg-white shadow"
-                  style={{ left: '72%' }}
-                />
-              </span>
-              <span className="text-[13px] text-(--lm-text2) tabular-nums">72%</span>
+      </Panel>
+      <Panel className="flex-1 overflow-hidden">
+        <div className="mx-auto max-w-[760px] px-[22px] py-[18px]">
+          <div className="flex items-center gap-3">
+            <span className="grid size-9 place-items-center rounded-xl bg-[#44403c] text-white">
+              <Paintbrush className="size-[18px]" strokeWidth={1.6} />
             </span>
-          </Row>
-        </Card>
-      </div>
-    </Panel>
+            <span className="leading-tight">
+              <h4 className="text-lg font-bold">外观</h4>
+              <small className="block text-xs text-(--lm-text2)">主题、背景与界面</small>
+            </span>
+          </div>
+          <div className="mt-4 mb-2 text-sm font-bold">主题</div>
+          <Card>
+            <Row title="颜色模式">
+              <Seg
+                tinted
+                items={['跟随系统', '浅色', '深色']}
+                active={state.scheme === 'dark' ? 2 : 1}
+                demo={(i) => ['scheme-system', 'scheme-light', 'scheme-dark'][i]}
+              />
+            </Row>
+            <Row title="主题色" divided>
+              <Dots
+                colors={ACCENTS.map((a) =>
+                  a.id === 'mono'
+                    ? `linear-gradient(90deg, ${state.scheme === 'dark' ? a.dark : '#ffffff'} 50%, ${state.scheme === 'dark' ? '#2c313e' : a.light} 50%)`
+                    : state.scheme === 'dark'
+                      ? a.dark
+                      : a.light,
+                )}
+                active={ACCENTS.findIndex((a) => a.id === state.accent)}
+                demo={(i) => `accent-${ACCENTS[i].id}`}
+                custom
+              />
+            </Row>
+          </Card>
+          <p className="px-1 pt-2 text-xs text-(--lm-text2)">
+            选择“跟随系统”时，随 Windows 的深浅色自动切换。
+          </p>
+          <div className="mt-4 mb-2 text-sm font-bold">背景</div>
+          <Card>
+            <Row title="背景">
+              <Seg
+                tinted
+                items={['环境光', '图片', '系统亚克力']}
+                active={state.background === 'image' ? 1 : 0}
+                demo={(i) => ['bg-ambient', 'bg-image', 'bg-acrylic'][i]}
+              />
+            </Row>
+            {state.background === 'image' && (
+              <Row title="背景图片" divided>
+                <Btn>
+                  <Folder {...ic} />
+                  选择图片
+                </Btn>
+              </Row>
+            )}
+          </Card>
+          <div className="mt-4 mb-2 text-sm font-bold">面板</div>
+          <Card>
+            <Row title="面板不透明度" hint="侧栏与底部栏透出背景的程度，看不清文字时调高">
+              <span className="flex items-center gap-3">
+                <span className="relative h-1.5 w-[180px] rounded-full bg-(--lm-default)">
+                  <i
+                    className="absolute inset-y-0 left-0 rounded-full bg-(--lm-primary)"
+                    style={{ width: '72%' }}
+                  />
+                  <i
+                    className="absolute top-1/2 h-4 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-(--lm-edge) bg-white shadow"
+                    style={{ left: '72%' }}
+                  />
+                </span>
+                <span className="text-[13px] text-(--lm-text2) tabular-nums">72%</span>
+              </span>
+            </Row>
+          </Card>
+        </div>
+      </Panel>
+    </div>
   )
 }
 

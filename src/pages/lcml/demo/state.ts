@@ -26,13 +26,15 @@ export type DemoState = {
   scheme: Scheme
   accent: AccentId
   background: Background
-  account: boolean
-  dialog: boolean
+  account: 'offline' | 'thirdParty' | null
+  menuOpen: boolean
+  dialog: 'offline' | 'stop' | null
   playerName: string
   nameFocused: boolean
   launch: 'disabled' | 'idle' | 'preparing' | 'running'
   launchProgress: number
   task: Task | null
+  skinScrolled: boolean
   skin: 'me' | 'zuri'
   instanceTab: InstanceTab
   disabledMods: string[]
@@ -54,13 +56,15 @@ export const baseState: DemoState = {
   scheme: 'light',
   accent: 'mono',
   background: 'ambient',
-  account: true,
-  dialog: false,
+  account: 'offline',
+  menuOpen: false,
+  dialog: null,
   playerName: '',
   nameFocused: false,
   launch: 'idle',
   launchProgress: 0,
   task: null,
+  skinScrolled: false,
   skin: 'me',
   instanceTab: 'overview',
   disabledMods: [],

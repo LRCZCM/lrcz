@@ -1,12 +1,13 @@
-import { Check, ChevronUp, Minus, Play, Square, X } from 'lucide-react'
+import { Check, ChevronUp, Minus, Play, Plus, Server, UserRound, Square, X } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
+import zuri from '../assets/zuri-big.png'
 import headMe from '../assets/head-me.png'
 import type { DemoState, Page } from './state'
 
 // 标题栏：左侧产品名，居中灵动岛，右侧窗口按钮
 export function TitleBar({ state }: { state: DemoState }) {
   return (
-    <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center pl-[18px] text-[15px] font-bold">
+    <div className="absolute inset-x-0 top-0 z-10 flex h-10 items-center pl-4 text-[15px] font-bold">
       LCML
       <Island state={state} />
       <div className="ml-auto flex">
@@ -101,7 +102,7 @@ export function BottomBar({ state }: { state: DemoState }) {
     <div className="absolute inset-x-3 bottom-2.5 z-[3] flex items-center justify-between">
       <div
         ref={navRef}
-        className="relative flex gap-1 rounded-full border border-(--lm-rim) bg-(--lm-panel) p-1 backdrop-blur-2xl backdrop-saturate-150"
+        className="relative flex gap-1 rounded-full border border-(--lm-rim) bg-[image:var(--lm-panel)] p-1 backdrop-blur-2xl backdrop-saturate-150"
         style={{ boxShadow: 'var(--lm-panel-glow), var(--lm-panel-shadow)' }}
       >
         <span
@@ -120,26 +121,81 @@ export function BottomBar({ state }: { state: DemoState }) {
         ))}
       </div>
       <div className="flex items-center gap-3">
-        <div
-          className="flex h-11 items-center gap-2.5 rounded-full border border-(--lm-rim) bg-(--lm-panel) pr-3 pl-1.5 backdrop-blur-2xl backdrop-saturate-150"
-          style={{ boxShadow: 'var(--lm-panel-glow), var(--lm-panel-shadow)' }}
-        >
-          <span className="size-8 overflow-hidden rounded-lg bg-(--lm-default)">
-            <img
-              src={headMe}
-              alt=""
-              className={`size-full transition-opacity duration-300 [image-rendering:pixelated] ${state.account ? 'opacity-100' : 'opacity-0'}`}
-            />
-          </span>
-          <span className="leading-tight">
-            <b className="block text-sm">{state.account ? 'LRCZCM' : '添加账号'}</b>
-            <small className="block text-[11px] text-(--lm-text2)">
-              {state.account ? '离线账号' : '还没有账号'}
-            </small>
-          </span>
-          <ChevronUp className="size-4 text-(--lm-text2)" strokeWidth={1.6} />
-        </div>
+        <AccountDock state={state} />
         <LaunchButton state={state} />
+      </div>
+    </div>
+  )
+}
+
+const accounts = {
+  offline: { name: 'LRCZCM', status: '离线账号' },
+  thirdParty: { name: 'River', status: '第三方 · LittleSkin' },
+}
+
+function AccountLabel({ account, skin }: Pick<DemoState, 'account' | 'skin'>) {
+  const profile = account ? accounts[account] : { name: '添加账号', status: '还没有账号' }
+  return (
+    <>
+      <span className="size-7 overflow-hidden rounded-lg bg-(--lm-default)">
+        {account &&
+          (skin === 'me' ? (
+            <img src={headMe} alt="" className="size-full [image-rendering:pixelated]" />
+          ) : (
+            <img
+              src={zuri}
+              alt=""
+              className="w-[58px] max-w-none -translate-x-[7px] -translate-y-[4px] [image-rendering:pixelated]"
+            />
+          ))}
+      </span>
+      <span className="flex-1 leading-tight">
+        <b className="block text-sm font-semibold">{profile.name}</b>
+        <small className="block text-[11px] text-(--lm-text2)">{profile.status}</small>
+      </span>
+    </>
+  )
+}
+
+function AccountDock({ state }: { state: DemoState }) {
+  return (
+    <div className="relative">
+      <div
+        data-demo="account"
+        className="flex h-[52px] items-center gap-2.5 rounded-full bg-(--lm-card) px-[18px] shadow-sm"
+      >
+        <AccountLabel account={state.account} skin={state.skin} />
+        <ChevronUp
+          className={`size-4 opacity-60 transition-transform duration-200 ${state.menuOpen ? 'rotate-180' : ''}`}
+          strokeWidth={1.6}
+        />
+      </div>
+      <div
+        className={`absolute right-0 bottom-16 w-[300px] origin-bottom-right rounded-3xl border border-(--lm-rim) bg-(--lm-overlay) p-2 shadow-xl transition-[opacity,transform] duration-300 ease-out ${state.menuOpen ? '' : 'pointer-events-none translate-y-2 scale-95 opacity-0'}`}
+      >
+        {(['offline', 'thirdParty'] as const).map((id) => (
+          <div
+            key={id}
+            data-demo={id}
+            className="flex h-11 items-center gap-2.5 rounded-2xl px-3.5"
+          >
+            <AccountLabel account={id} skin={id === 'offline' ? 'me' : 'zuri'} />
+            {state.account === id && <Check className="size-4" />}
+          </div>
+        ))}
+        <div className="mx-3.5 my-1 h-px bg-current/15" />
+        {(
+          [
+            ['正版登录', UserRound],
+            ['第三方登录', Server],
+            ['添加离线账号', Plus],
+          ] as const
+        ).map(([label, Icon]) => (
+          <div key={label} className="flex h-10 items-center gap-3 px-3.5 text-[13px]">
+            <Icon className="size-4 opacity-70" />
+            {label}
+          </div>
+        ))}
       </div>
     </div>
   )
@@ -154,11 +210,11 @@ function LaunchButton({ state }: { state: DemoState }) {
     >
       {launch === 'preparing' && (
         <i
-          className="absolute inset-y-0 left-0 bg-white/20"
+          className="absolute inset-y-0 left-0 bg-white/20 transition-[width] duration-100 ease-linear"
           style={{ width: `${launchProgress}%` }}
         />
       )}
-      <span className="relative flex items-center gap-2 text-[15px] leading-tight font-bold">
+      <span className="relative flex items-center gap-2 text-center text-[15px] leading-tight font-bold">
         {launch === 'preparing' ? (
           <span>
             准备中 {launchProgress}%
@@ -166,7 +222,7 @@ function LaunchButton({ state }: { state: DemoState }) {
           </span>
         ) : launch === 'running' ? (
           <>
-            <Square className="size-3.5" fill="currentColor" strokeWidth={0} />
+            <i className="size-2 animate-pulse rounded-full bg-current" />
             <span>
               运行中
               <small className="block text-[11px] font-normal opacity-80">点击结束游戏</small>

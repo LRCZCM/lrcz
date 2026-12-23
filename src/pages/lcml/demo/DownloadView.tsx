@@ -48,7 +48,7 @@ export function DownloadView({ state }: { state: DemoState }) {
     <div
       className={`absolute inset-0 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
     >
-      <Panel className="absolute top-2 bottom-0 left-3.5 flex w-[168px] flex-col gap-1 p-2.5">
+      <Panel className="absolute top-0 bottom-0 left-4 flex w-[168px] flex-col gap-1 p-2.5">
         {categories.map((c) =>
           'group' in c ? (
             <Group key={c.group} className="mt-1.5 px-3">
@@ -105,7 +105,7 @@ const fabricVersions = [
 function Versions({ state }: { state: DemoState }) {
   return (
     <>
-      <Panel className="absolute top-2 bottom-0 left-[190px] flex w-[248px] flex-col gap-2 overflow-hidden p-2.5">
+      <Panel className="absolute top-0 bottom-0 left-[204px] flex w-[248px] flex-col gap-2 overflow-hidden p-2.5">
         <Seg items={['正式版', '快照', '远古版本']} active={0} />
         <Field className="text-(--lm-muted)">搜索版本</Field>
         {versions.map(([v, date]) => (
@@ -122,7 +122,7 @@ function Versions({ state }: { state: DemoState }) {
           </div>
         ))}
       </Panel>
-      <Panel className="absolute top-2 right-3.5 bottom-0 left-[446px] overflow-hidden p-4">
+      <Panel className="absolute top-0 right-4 bottom-0 left-[472px] overflow-hidden p-4">
         {state.gameVersion ? (
           <motion.div
             initial={{ opacity: 0, y: 6 }}
@@ -250,7 +250,7 @@ const sodiumVersions = [
 
 function Resources({ state }: { state: DemoState }) {
   return (
-    <Panel className="absolute top-2 right-3.5 bottom-0 left-[190px] overflow-hidden p-4">
+    <Panel className="absolute top-0 right-4 bottom-0 left-[204px] overflow-hidden p-4">
       <div
         className={`absolute inset-4 ${fade} ${state.detail ? 'pointer-events-none -translate-x-6 opacity-0' : ''}`}
       >

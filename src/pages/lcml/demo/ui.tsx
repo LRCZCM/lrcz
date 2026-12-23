@@ -64,7 +64,7 @@ export function Switch({ on, demo }: { on: boolean; demo?: string }) {
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`rounded-[28px] border border-(--lm-rim) bg-(--lm-panel) backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-500 ${className}`}
+      className={`rounded-3xl border border-(--lm-rim) bg-[image:var(--lm-panel)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-500 ${className}`}
       style={{ boxShadow: 'var(--lm-panel-glow), var(--lm-panel-shadow)' }}
     >
       {children}

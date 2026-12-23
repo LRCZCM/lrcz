@@ -4,7 +4,8 @@ import meadow from '../assets/meadow.jpg'
 import { chapters, type Director } from './chapters'
 import { BottomBar, TitleBar } from './Chrome'
 import { DownloadView } from './DownloadView'
-import { Character, Home, Onboard, OfflineDialog } from './HomeViews'
+import { Character } from './Character'
+import { Home, Onboard, DemoDialog } from './HomeViews'
 import { InstancesView } from './InstancesView'
 import { SettingsView, SkinsView } from './PanelViews'
 import { baseState, STAGE_HEIGHT, STAGE_WIDTH, type DemoState } from './state'
@@ -22,7 +23,7 @@ export function LauncherDemo({ start, onChapter }: LauncherDemoProps) {
   const stageRef = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(1)
   const [state, setState] = useState<DemoState>(baseState)
-  const [cursor, setCursor] = useState({ x: 760, y: 420 })
+  const [cursor, setCursor] = useState({ x: 760, y: 420, duration: 0 })
   const [clicks, setClicks] = useState(0)
 
   useEffect(() => {
@@ -48,14 +49,18 @@ export function LauncherDemo({ start, onChapter }: LauncherDemoProps) {
       set: (patch) =>
         setState((s) => ({ ...s, ...(typeof patch === 'function' ? patch(s) : patch) })),
       wait,
-      place: (x, y) => setCursor({ x, y }),
+      place: (x, y) => setCursor({ x, y, duration: 0.55 }),
       async click(target, moveMs = 750) {
         await wait(40)
         const el = stage.querySelector(`[data-demo="${target}"]`)!
         const r = el.getBoundingClientRect()
         const b = stage.getBoundingClientRect()
         const s = b.width / STAGE_WIDTH
-        setCursor({ x: (r.left - b.left + r.width / 2) / s, y: (r.top - b.top + r.height / 2) / s })
+        setCursor({
+          duration: moveMs / 1000,
+          x: (r.left - b.left + r.width / 2) / s,
+          y: (r.top - b.top + r.height / 2) / s,
+        })
         await wait(moveMs)
         setClicks((n) => n + 1)
         el.animate([{ scale: 1 }, { scale: 0.96 }, { scale: 1 }], { duration: 220 })
@@ -124,7 +129,7 @@ export function LauncherDemo({ start, onChapter }: LauncherDemoProps) {
           className={`absolute inset-0 size-full object-cover transition-opacity duration-[900ms] ${state.background === 'image' ? 'opacity-100' : 'opacity-0'}`}
         />
         <TitleBar state={state} />
-        <div className="absolute inset-x-0 top-10 bottom-[78px]">
+        <div className="absolute inset-x-0 top-14 bottom-[78px]">
           <Onboard shown={state.page === 'onboard'} />
           <Home shown={state.page === 'home'} />
           <Character state={state} />
@@ -134,12 +139,12 @@ export function LauncherDemo({ start, onChapter }: LauncherDemoProps) {
           <SettingsView state={state} />
         </div>
         <BottomBar state={state} />
-        <OfflineDialog state={state} />
+        <DemoDialog state={state} />
         <motion.div
           className="pointer-events-none absolute top-0 left-0 z-30 size-[22px] drop-shadow-[0_2px_3px_rgba(0,0,0,0.35)]"
           initial={false}
           animate={{ x: cursor.x - 4, y: cursor.y - 2 }}
-          transition={{ duration: 0.7, ease: [0.45, 0, 0.2, 1] }}
+          transition={{ duration: cursor.duration, ease: [0.45, 0, 0.2, 1] }}
         >
           {clicks > 0 && (
             <motion.span

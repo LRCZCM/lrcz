@@ -38,26 +38,45 @@ export const chapters: Chapter[] = [
     title: '登录',
     duration: 9000,
     async run(d) {
-      d.set({ ...baseState, page: 'onboard', account: false, launch: 'disabled' })
+      d.set({ ...baseState, page: 'onboard', account: null, launch: 'disabled' })
       d.place(700, 420)
       await d.wait(700)
       await d.click('add-offline')
-      d.set({ dialog: true })
+      d.set({ dialog: 'offline' })
       await d.wait(600)
       await d.click('player-name', 650)
       d.set({ nameFocused: true })
       await typeText(d, 'playerName', 'LRCZCM')
       await d.wait(350)
       await d.click('offline-add', 650)
-      d.set({ dialog: false, account: true })
+      d.set({ dialog: null, account: 'offline' })
       await d.wait(700)
       d.set({ page: 'home', launch: 'idle' })
     },
   },
   {
+    id: 'accounts',
+    title: '账号',
+    duration: 11200,
+    async run(d) {
+      d.set(baseState)
+      d.place(560, 300)
+      await d.wait(700)
+      for (const account of ['thirdParty', 'offline'] as const) {
+        await d.click('account')
+        d.set({ menuOpen: true })
+        await d.wait(900)
+        await d.click(account)
+        d.set({ menuOpen: false, account, skin: account === 'offline' ? 'me' : 'zuri' })
+        d.place(865, 370)
+        await d.wait(1800)
+      }
+    },
+  },
+  {
     id: 'launch',
     title: '启动',
-    duration: 10000,
+    duration: 12500,
     async run(d) {
       d.set(baseState)
       d.place(620, 300)
@@ -72,7 +91,10 @@ export const chapters: Chapter[] = [
       d.place(560, 260)
       await d.wait(3000)
       await d.click('launch', 900)
-      d.set({ launch: 'idle' })
+      d.set({ dialog: 'stop' })
+      await d.wait(1200)
+      await d.click('stop-game')
+      d.set({ launch: 'idle', dialog: null })
     },
   },
   {
@@ -164,19 +186,26 @@ export const chapters: Chapter[] = [
   {
     id: 'skin',
     title: '皮肤',
-    duration: 8500,
+    duration: 11500,
     async run(d) {
       d.set(baseState)
       d.place(560, 300)
       await d.wait(500)
-      await d.click('nav-skins')
+      await d.click('character')
       d.set({ page: 'skins' })
       await d.wait(900)
+      d.set({ skinScrolled: true })
+      await d.wait(650)
       await d.click('skin-zuri')
       d.set({ skin: 'zuri' })
       await d.wait(1500)
+      d.set({ skinScrolled: false })
+      await d.wait(650)
       await d.click('skin-me')
       d.set({ skin: 'me' })
+      await d.wait(1400)
+      await d.click('nav-home')
+      d.set({ page: 'home' })
     },
   },
   {

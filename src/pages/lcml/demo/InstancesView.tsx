@@ -52,7 +52,7 @@ export function InstancesView({ state }: { state: DemoState }) {
     <div
       className={`absolute inset-0 ${fade} ${shown ? '' : 'pointer-events-none -translate-x-6 opacity-0'}`}
     >
-      <Panel className="absolute top-2 bottom-0 left-3.5 flex w-[248px] flex-col gap-2 overflow-hidden p-2.5">
+      <Panel className="absolute top-0 bottom-0 left-4 flex w-[248px] flex-col gap-2 overflow-hidden p-2.5">
         <div className="flex h-9 items-center gap-2 rounded-[14px] bg-(--lm-default) px-3 text-[13px]">
           <Folder {...ic} />
           .minecraft · 6 个实例
@@ -90,7 +90,7 @@ export function InstancesView({ state }: { state: DemoState }) {
           ),
         )}
       </Panel>
-      <Panel className="absolute top-2 right-3.5 bottom-0 left-[270px] overflow-hidden px-4 pt-4">
+      <Panel className="absolute top-0 right-4 bottom-0 left-[284px] overflow-hidden px-4 pt-4">
         <div className="flex items-center gap-3">
           <Pixel src={fabric} size={44} />
           <span className="leading-tight">
