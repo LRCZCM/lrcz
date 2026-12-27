@@ -1,8 +1,8 @@
 import * as T from 'three'
-import coreUrl from './assets/resource_core.png'
-import glowUrl from './assets/resource_glow.png'
-import ringUrl from './assets/resource_ring.png'
-import shardUrl from './assets/resource_shard.png'
+import coreUrl from './assets/resource_core.webp'
+import glowUrl from './assets/resource_glow.webp'
+import ringUrl from './assets/resource_ring.webp'
+import shardUrl from './assets/resource_shard.webp'
 
 export async function rift(scene: T.Scene) {
   const portal = new T.Group()

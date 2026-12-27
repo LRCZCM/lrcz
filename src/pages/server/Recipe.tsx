@@ -19,7 +19,7 @@ export function Recipe({ id }: { id: string }) {
           className="w-full"
           width="176"
           height="78"
-          src={'/server-guide/items/' + (smith ? 'smithing' : 'crafting_table') + '.png'}
+          src={'/server-guide/items/' + (smith ? 'smithing' : 'crafting_table') + '.webp'}
           alt={methods[type]}
         />
         {[...slots, id].map((item, i) => {
@@ -42,7 +42,7 @@ export function Recipe({ id }: { id: string }) {
             >
               <img
                 className="w-full"
-                src={'/server-guide/items/' + item + '.png'}
+                src={'/server-guide/items/' + item + '.webp'}
                 alt={names[item]}
               />
               <span
