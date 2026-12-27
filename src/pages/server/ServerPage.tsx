@@ -1,0 +1,205 @@
+import { Button, buttonVariants } from '@heroui/react'
+import { X, ArrowUpRight, BookOpen, Check, Copy, Moon, Sun, Sunset } from 'lucide-react'
+import { flushSync } from 'react-dom'
+import { Link } from 'react-router'
+import { Island } from './Island'
+import { ServerStatus, ADDRESS as address } from './ServerStatus'
+import { useState, useEffect, useRef } from 'react'
+import serverIcon from '@/assets/server-icon.svg'
+import { SiteFooter } from '@/components/SiteFooter'
+import { site } from '@/app/site'
+import day from './assets/day.jpg'
+import sunset from './assets/sunset.jpg'
+import night from './assets/night.jpg'
+import farm from './assets/farm.jpg'
+import fishing from './assets/fishing.jpg'
+import kitchen from './assets/kitchen.jpg'
+import expedition from './assets/expedition.jpg'
+import tomato from './assets/tomato.png'
+import rod from './assets/rod.png'
+import cake from './assets/cake.png'
+import sword from './assets/sword.png'
+import './server.css'
+
+const times = [
+  ['晴昼', Sun, day],
+  ['黄昏', Sunset, sunset],
+  ['星夜', Moon, night],
+] as const
+const stories = [
+  {
+    name: '四季耕作',
+    icon: tomato,
+    photo: farm,
+    description: '看季节选种，给田地浇水。等荷兰豆爬满架子，就能收获了。',
+  },
+  {
+    name: '海边垂钓',
+    icon: rod,
+    photo: fishing,
+    description: '鱼咬钩后，控制收线力度，让鱼留在绿色区域。',
+  },
+  {
+    name: '岛上厨房',
+    icon: cake,
+    photo: kitchen,
+    description: '把钓来的鱼切片，放进平底锅，看准火候翻面。',
+  },
+  {
+    name: '裂隙远征',
+    icon: sword,
+    photo: expedition,
+    description: '和岛友一起进入限时开放的裂隙，带上战利品，在关闭前返回。',
+  },
+]
+function CopyAddress() {
+  const [msg, setMsg] = useState('')
+  const timer = useRef<number>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address)
+      setMsg('已复制')
+    } catch {
+      setMsg('请手动复制')
+    }
+    clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setMsg(''), 2400)
+  }
+  return (
+    <div className="address">
+      <span className="text-base font-semibold select-all sm:text-lg">{address}</span>
+      <Button aria-label="复制服务器地址" onPress={copy}>
+        {msg === '已复制' ? <Check size={17} /> : <Copy size={17} />}
+        <span aria-live="polite">{msg || '复制'}</span>
+      </Button>
+    </div>
+  )
+}
+export function ServerPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+  const modal = useRef<HTMLDialogElement>(null)
+
+  const [time, setTime] = useState(0)
+  const [story, setStory] = useState<number | null>(null)
+  function showStory(index: number) {
+    // 原生弹窗打开时需要能立即聚焦关闭按钮、读取本次选择的标题。
+    flushSync(() => setStory(index))
+    modal.current!.showModal()
+  }
+  return (
+    <main className="server-page bg-background text-foreground">
+      <title>来日创造 · Minecraft 服务器</title>
+      <section className={'ocean t' + time}>
+        <img
+          className="island"
+          key={time}
+          src={times[time][2]}
+          alt={'海岛木屋与栈桥 · ' + times[time][0]}
+        />
+        <Island labels={stories.map((s) => s.name)} onPick={showStory} time={time} />
+        <header>
+          <Link to="/" className="brand">
+            <img className="size-8" src={serverIcon} alt="" />
+            {site.nameZh}
+          </Link>
+          <nav>
+            <Link to="/server/guide">玩家指南</Link>
+            <a href="#join">如何加入</a>
+            <Link to="/lcml">
+              LCML <ArrowUpRight size={15} />
+            </Link>
+          </nav>
+        </header>
+        <div className="intro">
+          <div className="version">Java 26.4.1</div>
+          <h1>
+            来日创造
+            <br />
+            你的岛
+            <b />
+          </h1>
+
+          <ServerStatus />
+          <div className="join-actions">
+            <CopyAddress />
+            <Link to="/server/guide" className={buttonVariants({ variant: 'outline' })}>
+              <BookOpen size={18} />
+              玩家指南
+            </Link>
+          </div>
+        </div>
+        <div className="bar">
+          <div className="belt">
+            {stories.map(({ name, icon }, i) => (
+              <button
+                key={name}
+                title={name}
+                aria-label={'查看' + name}
+                onClick={() => showStory(i)}
+              >
+                <img src={icon} alt="" />
+              </button>
+            ))}
+          </div>
+          <div className="clock" role="group" aria-label="岛屿光照">
+            {times.map(([name, Icon], i) => (
+              <button
+                key={name}
+                aria-label={name}
+                title={name}
+                aria-pressed={i === time}
+                onClick={() => setTime(i)}
+              >
+                <Icon size={17} />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+      <dialog
+        ref={modal}
+        aria-labelledby="title"
+        onClick={(e) => {
+          if (e.target === modal.current) e.currentTarget.close()
+        }}
+      >
+        {story !== null && (
+          <div className="gallery">
+            <button className="dismiss" aria-label="关闭" onClick={() => modal.current!.close()}>
+              <X size={20} />
+            </button>
+            <img
+              className="real"
+              key={story}
+              src={stories[story].photo}
+              alt={stories[story].name + (story === 3 ? ' · 短片场景' : ' · 游戏实机')}
+            />
+            <div className="caption">
+              <img src={stories[story].icon} alt="" />
+              <div>
+                <h3 id="title">{stories[story].name}</h3>
+                <p>{stories[story].description}</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
+      <section id="join">
+        <h2>给你留了个位置。</h2>
+        <p>
+          打开 Minecraft Java 版 26.4.1
+          <br />
+          选择「多人游戏」→「添加服务器」，填入下方地址。
+        </p>
+        <CopyAddress />
+        <Link to="/lcml" className={buttonVariants({ variant: 'ghost' })}>
+          下载 LCML 启动器 <ArrowUpRight size={16} />
+        </Link>
+      </section>
+      <SiteFooter hideGroup />
+    </main>
+  )
+}

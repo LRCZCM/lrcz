@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="56" fill="#1F2A44"/>
+  <!-- 三层等轴服务器，橙色顶层沿用来日创造的品牌色。 -->
+  <g id="unit">
+    <path d="M128 110 184 142 128 174 72 142Z" fill="#FFFFFF"/>
+    <path d="M72 142 128 174V206L72 174Z" fill="#DCD6E6"/>
+    <path d="M128 174 184 142V174L128 206Z" fill="#A9A3BF"/>
+    <path d="M82 159 92 165V175L82 169Z" fill="#1F2A44"/>
+  </g>
+  <use href="#unit" y="-36"/>
+  <path d="M128 38 184 70 128 102 72 70Z" fill="#FFC07A"/>
+  <path d="M72 70 128 102V134L72 102Z" fill="#FF8A3D"/>
+  <path d="M128 102 184 70V102L128 134Z" fill="#E0662A"/>
+  <path d="M82 87 92 93V103L82 97Z" fill="#FFFFFF"/>
+</svg>

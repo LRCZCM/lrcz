@@ -9,7 +9,7 @@ const GESTURE_GAP = 300
 const linkClass = 'transition-colors hover:text-foreground'
 
 /** 页脚。滚轮或触控板一次滚动最多停在页脚上方，停一下再滚才露出页脚；触屏与键盘照常滚动。 */
-export function SiteFooter() {
+export function SiteFooter({ hideGroup = false }: { hideGroup?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
 
@@ -51,9 +51,11 @@ export function SiteFooter() {
       <span>
         © {year} {site.author}
       </span>
-      <a href={site.qqGroupUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-        QQ 群 {site.qqGroup}
-      </a>
+      {!hideGroup && (
+        <a href={site.qqGroupUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          QQ 群 {site.qqGroup}
+        </a>
+      )}
       <a href={site.icpUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
         {site.icp}
       </a>

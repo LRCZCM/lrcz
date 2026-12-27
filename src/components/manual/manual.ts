@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { marked, type MarkedToken, type Token, type Tokens } from 'marked'
-import { createContext, use } from 'react'
+import { createContext, use, type ReactNode } from 'react'
 
 export type ManualHeading = { id: string; depth: number; text: string; token: Tokens.Heading }
 export type ManualFile = { url: string; tokens: MarkedToken[]; headings: ManualHeading[] }
@@ -20,8 +20,10 @@ export type ManualSource = {
   name: string
   /** 手册首页的站内路由，各章为 `${path}/<章节>` */
   path: string
-  /** 手册文件所在的本站目录（以 / 结尾），构建时下载到这里 */
+  /** 手册文件所在的本站目录（以 / 结尾） */
   files: string
+  /** 手册专用代码块，返回 null 时按普通代码显示。 */
+  renderCode?: (language: string | undefined, text: string) => ReactNode
   /** 手册文件地址转为站内路由，用于文中链接（可跨手册）；不是手册页面的返回 null */
   route: (url: URL) => string | null
   /** README 的目录里没写“### 分组名”时用这套分组 */

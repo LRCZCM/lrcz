@@ -3,10 +3,12 @@ import { ChevronDown } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import lcmlIcon from '@/assets/lcml-icon.svg'
+import serverIcon from '@/assets/server-icon.svg'
 import pluginsIcon from '@/assets/plugins-icon.svg'
 
 const products = [
   { path: '/lcml', name: 'LCML', description: 'Minecraft 启动器', icon: lcmlIcon },
+  { path: '/server', name: '服务器', description: 'Minecraft 海岛生存', icon: serverIcon },
   { path: '/plugins', name: '插件', description: 'Paper 服务端插件', icon: pluginsIcon },
 ]
 

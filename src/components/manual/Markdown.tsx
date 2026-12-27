@@ -69,6 +69,7 @@ function Blocks({ tokens, nested = false }: { tokens: Token[]; nested?: boolean 
 }
 
 function Block({ token, nested }: { token: MarkedToken; nested: boolean }) {
+  const source = useManualSource()
   switch (token.type) {
     case 'heading':
       return <Heading token={token} />
@@ -94,12 +95,15 @@ function Block({ token, nested }: { token: MarkedToken; nested: boolean }) {
           <Blocks tokens={token.tokens} />
         </blockquote>
       )
-    case 'code':
+    case 'code': {
       return (
-        <pre className="my-5 overflow-x-auto rounded-xl bg-default px-4 py-3.5 font-mono text-sm leading-relaxed">
-          {token.text}
-        </pre>
+        source.renderCode?.(token.lang, token.text) ?? (
+          <pre className="my-5 overflow-x-auto rounded-xl bg-default px-4 py-3.5 font-mono text-sm leading-relaxed">
+            {token.text}
+          </pre>
+        )
       )
+    }
     case 'hr':
       return <hr className="my-10 border-separator" />
     default:

@@ -1,7 +1,7 @@
 import { Button, Dropdown } from '@heroui/react'
 import { ArrowUp, ChevronDown, TextAlignStart } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import type { ManualHeading } from './manual'
 
@@ -12,7 +12,8 @@ const ACTIVE_OFFSET = 120
 function useActiveHeading(headings: ManualHeading[]) {
   const [active, setActive] = useState(0)
 
-  useEffect(() => {
+  // 切章时同步移除上一章的滚动监听，避免新页面滚到锚点时读取已卸载的标题。
+  useLayoutEffect(() => {
     const update = () => {
       const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
       const passed = headings.findLastIndex(
