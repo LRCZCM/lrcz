@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { site } from '@/app/site'
 
 const year = new Date().getFullYear()
@@ -13,11 +13,13 @@ export function SiteFooter({ hideGroup = false }: { hideGroup?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
 
-  useEffect(() => {
+  // 切换路由时在页脚移除前同步解绑，避免平滑滚动仍触发旧页面的监听。
+  useLayoutEffect(() => {
+    const footer = ref.current!
     let lastWheel = -Infinity
     let startedAbove = false
     // 页脚顶边刚好贴住窗口底边时的滚动位置
-    const boundary = () => ref.current!.getBoundingClientRect().top + scrollY - innerHeight
+    const boundary = () => footer.getBoundingClientRect().top + scrollY - innerHeight
     const holding = () => startedAbove && performance.now() - lastWheel < GESTURE_GAP
 
     const onWheel = (e: WheelEvent) => {
@@ -31,8 +33,9 @@ export function SiteFooter({ hideGroup = false }: { hideGroup?: boolean }) {
     }
     // 浏览器的平滑滚动可能已冲过边界，拉回来
     const onScroll = () => {
+      if (!holding()) return
       const stop = boundary()
-      if (holding() && scrollY > stop) scrollTo({ top: stop, behavior: 'instant' })
+      if (scrollY > stop) scrollTo({ top: stop, behavior: 'instant' })
     }
 
     addEventListener('wheel', onWheel, { passive: false })

@@ -37,29 +37,27 @@ export function Markdown({ file, tokens }: MarkdownProps) {
         <Blocks tokens={tokens} />
       </div>
       {/* 弹窗只包住图片，点图片或四周空白都能关闭 */}
-      <Modal isOpen={isZoomed} onOpenChange={setZoomed}>
-        <Modal.Backdrop variant="blur">
-          <Modal.Container className="justify-center sm:p-8">
-            <Modal.Dialog
-              aria-label={shot?.caption || '查看大图'}
-              className="flex w-auto max-w-none flex-col items-center gap-3 overflow-visible rounded-none bg-transparent p-0 shadow-none"
-            >
-              <Modal.CloseTrigger className="static size-9 self-end rounded-full bg-background/90 shadow-md [&_svg]:size-4.5" />
-              <img
-                src={shot?.src}
-                alt={shot?.caption}
-                onClick={() => setZoomed(false)}
-                className="max-h-[calc(100svh-10rem)] max-w-full cursor-zoom-out rounded-xl shadow-2xl"
-              />
-              {shot?.caption && (
-                <p className="rounded-full bg-background/90 px-3.5 py-1 text-[13px] text-foreground shadow-md">
-                  {shot.caption}
-                </p>
-              )}
-            </Modal.Dialog>
-          </Modal.Container>
-        </Modal.Backdrop>
-      </Modal>
+      <Modal.Backdrop variant="blur" isOpen={isZoomed} onOpenChange={setZoomed}>
+        <Modal.Container className="justify-center sm:p-8">
+          <Modal.Dialog
+            aria-label={shot?.caption || '查看大图'}
+            className="flex w-auto max-w-none flex-col items-center gap-3 overflow-visible rounded-none bg-transparent p-0 shadow-none"
+          >
+            <Modal.CloseTrigger className="static size-9 self-end rounded-full bg-background/90 shadow-md [&_svg]:size-4.5" />
+            <img
+              src={shot?.src}
+              alt={shot?.caption}
+              onClick={() => setZoomed(false)}
+              className="max-h-[calc(100svh-10rem)] max-w-full cursor-zoom-out rounded-xl shadow-2xl"
+            />
+            {shot?.caption && (
+              <p className="rounded-full bg-background/90 px-3.5 py-1 text-[13px] text-foreground shadow-md">
+                {shot.caption}
+              </p>
+            )}
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
     </Context>
   )
 }
