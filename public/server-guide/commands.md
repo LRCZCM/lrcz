@@ -14,6 +14,8 @@
 | 请对方传送过来           | `/tpahere Alex`                            |
 | 接受、拒绝传送           | `/tpaccept`、`/tpdeny`                     |
 
+聊天栏里点玩家头像，可以把传送申请填进输入框。核对名字后按回车发送。
+
 ## 聊天和金币
 
 - 私聊 `/msg Alex 一起钓鱼吗`，回复 `/reply 好呀`，屏蔽 `/ignore Alex`。
@@ -23,3 +25,10 @@
 ## 查菜谱
 
 输入 `/lcvalleycooking book` 打开[菜谱图鉴](cooking.md)。左键看做法，右键看用途。
+
+## 查进度和账单
+
+- `/lcvalleycore date` 查本季还剩几天，`/lcvalleycore weather` 查今明两天的天气。
+- `/lcquests menu` 打开[任务委托](quests.md)，`/lcvalleyskills info` 查技能等级和剩余点数。
+- `/lcislandexpedition status` 查本场远征，`/lcislandexpedition guide` 导航到裂隙。
+- `/lcvalleyshipping bill` 查出货账单，`/lcvalleyshipping record` 查累计出货记录。
