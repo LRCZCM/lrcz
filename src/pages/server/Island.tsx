@@ -26,11 +26,10 @@ export function Island({
     let disposed = false
     let release = () => {}
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const width = innerWidth < 680 ? 768 : 1280
     async function startScene() {
       const { setup } = await import('./scene')
       if (disposed) return
-      const world = await setup(canvas, width)
+      const world = await setup(canvas)
       if (disposed) {
         world.dispose()
         return
@@ -38,12 +37,17 @@ export function Island({
       pick.current = world.pick
       const nodes = markers.current!.querySelectorAll('button')
       const locate = () => world.locate(nodes)
-      const sizes = new ResizeObserver(locate)
-      sizes.observe(canvas)
       let frame = 0,
         last = 0,
         visible = false
       const view = { ...goal.current }
+      const sizes = new ResizeObserver(() => {
+        world.resize()
+        world.draw(view)
+        locate()
+        setReady(true)
+      })
+      sizes.observe(canvas)
       const render = (now: number) => {
         frame = requestAnimationFrame(render)
         const delta = Math.min(100, now - last)
@@ -64,8 +68,6 @@ export function Island({
         if (dirty) locate()
       }
       release = () => world.dispose()
-      world.draw(view)
-      setReady(true)
       const observer = new IntersectionObserver(([entry]) => {
         if (visible === entry.isIntersecting) return
         visible = entry.isIntersecting

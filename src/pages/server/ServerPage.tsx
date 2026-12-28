@@ -1,5 +1,22 @@
-import { Button, buttonVariants } from '@heroui/react'
-import { X, ArrowUpRight, BookOpen, Check, Copy, Moon, Sun, Sunset } from 'lucide-react'
+import {
+  Button,
+  ButtonGroup,
+  buttonVariants,
+  ToggleButton,
+  ToggleButtonGroup,
+  Tooltip,
+} from '@heroui/react'
+import {
+  X,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  Copy,
+  Moon,
+  Sun,
+  Sunset,
+} from 'lucide-react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import { Island } from './Island'
@@ -93,70 +110,92 @@ export function ServerPage() {
     <main className="server-page bg-background text-foreground">
       <title>来日创造 · Minecraft 服务器</title>
       <section className={'ocean t' + time}>
-        <img
-          className="island"
-          key={time}
-          src={times[time][2]}
-          alt={'海岛木屋与栈桥 · ' + times[time][0]}
-        />
-        <Island labels={stories.map((s) => s.name)} onPick={showStory} time={time} />
-        <header>
-          <Link to="/" className="brand">
-            <img className="size-8" src={serverIcon} alt="" />
-            {site.nameZh}
-          </Link>
-          <nav>
-            <Link to="/server/guide">玩家指南</Link>
-            <a href="#join">如何加入</a>
-            <Link to="/lcml">
-              LCML <ArrowUpRight size={15} />
+        <div className="scene">
+          <img
+            className="island"
+            key={time}
+            src={times[time][2]}
+            alt={'海岛木屋与栈桥 · ' + times[time][0]}
+          />
+          <Island labels={stories.map((s) => s.name)} onPick={showStory} time={time} />
+          <header>
+            <Link to="/" className="brand">
+              <img className="size-8" src={serverIcon} alt="" />
+              {site.nameZh}
             </Link>
-          </nav>
-        </header>
-        <div className="intro">
-          <div className="version">Java 26.4.1</div>
-          <h1>
-            来日创造
-            <br />
-            你的岛
-            <b />
-          </h1>
-
-          <ServerStatus />
-          <div className="join-actions">
-            <CopyAddress />
-            <Link to="/server/guide" className={buttonVariants({ variant: 'outline' })}>
-              <BookOpen size={18} />
-              玩家指南
-            </Link>
-          </div>
+            <nav>
+              <Link to="/server/guide">玩家指南</Link>
+              <a href="#join">如何加入</a>
+              <Link to="/lcml">
+                LCML <ArrowUpRight size={15} />
+              </Link>
+            </nav>
+          </header>
         </div>
-        <div className="bar">
-          <div className="belt">
-            {stories.map(({ name, icon }, i) => (
-              <button
-                key={name}
-                title={name}
-                aria-label={'查看' + name}
-                onClick={() => showStory(i)}
-              >
-                <img src={icon} alt="" />
-              </button>
-            ))}
+        <div className="server-info">
+          <div className="intro">
+            <div className="version">Java 26.4.1</div>
+            <h1>
+              来日创造
+              <br />
+              你的岛
+              <b />
+            </h1>
+
+            <ServerStatus />
+            <div className="join-actions">
+              <CopyAddress />
+              <Link to="/server/guide" className={buttonVariants({ variant: 'outline' })}>
+                <BookOpen size={18} />
+                玩家指南
+              </Link>
+            </div>
           </div>
-          <div className="clock" role="group" aria-label="岛屿光照">
-            {times.map(([name, Icon], i) => (
-              <button
-                key={name}
-                aria-label={name}
-                title={name}
-                aria-pressed={i === time}
-                onClick={() => setTime(i)}
-              >
-                <Icon size={17} />
-              </button>
-            ))}
+          <div className="bar dark">
+            <ButtonGroup fullWidth className="belt" aria-label="岛上玩法" variant="secondary">
+              {stories.map(({ name, icon }, i) => (
+                <Tooltip key={name}>
+                  <Button
+                    fullWidth
+                    isIconOnly
+                    variant="secondary"
+                    aria-label={'查看' + name}
+                    onPress={() => showStory(i)}
+                  >
+                    <img src={icon} alt="" />
+                  </Button>
+                  <Tooltip.Content>{name}</Tooltip.Content>
+                </Tooltip>
+              ))}
+            </ButtonGroup>
+            <ToggleButtonGroup
+              fullWidth
+              aria-label="岛屿光照"
+              disallowEmptySelection
+              selectedKeys={[times[time][0]]}
+              onSelectionChange={(keys) => setTime(times.findIndex(([name]) => keys.has(name)))}
+            >
+              {times.map(([name, Icon]) => (
+                <Tooltip key={name}>
+                  <ToggleButton isIconOnly id={name} aria-label={name}>
+                    <Icon size={17} />
+                  </ToggleButton>
+                  <Tooltip.Content>{name}</Tooltip.Content>
+                </Tooltip>
+              ))}
+            </ToggleButtonGroup>
           </div>
+          <a
+            href="#join"
+            aria-label="查看加入教程"
+            className={buttonVariants({
+              variant: 'ghost',
+              isIconOnly: true,
+              className: 'scroll-hint',
+            })}
+          >
+            <ChevronDown size={20} />
+          </a>
         </div>
       </section>
       <dialog

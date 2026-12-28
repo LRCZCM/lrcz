@@ -3,11 +3,9 @@ import * as T from 'three'
 import { loadTextures, island } from './terrain'
 import { vertex, fragment } from './sea'
 
-export async function setup(canvas: HTMLCanvasElement, width: number) {
-  const height = (width * 9) / 16
+export async function setup(canvas: HTMLCanvasElement) {
   const maps = await loadTextures()
   const renderer = new T.WebGLRenderer({ canvas, alpha: false })
-  renderer.setSize(width, height, false)
   if (!renderer.capabilities.isWebGL2) throw Error('请开启浏览器 WebGL 2 硬件加速')
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFSoftShadowMap
@@ -47,8 +45,20 @@ export async function setup(canvas: HTMLCanvasElement, width: number) {
     target.depthTexture = new T.DepthTexture(w, h)
     return target
   }
-  const main = buffer(width, height, 0),
-    refl = buffer(width / 2, height / 2, 0)
+  const main = buffer(1, 1, 0),
+    refl = buffer(1, 1, 0)
+  function resize() {
+    const ratio = canvas.clientHeight / canvas.clientWidth
+    const width = ratio > 1 ? 512 : 1280
+    const height = ratio > 1 ? 2 * Math.round((width * ratio) / 2) : 720
+    renderer.setSize(width, height, false)
+    main.setSize(width, height)
+    refl.setSize(width / 2, height / 2)
+    // 竖屏固定横向视野，让增高的画布显示更多天空和海面，保留岛屿两侧的交互点。
+    camera.aspect = width / height
+    camera.zoom = ratio > 1 ? 0.94 * camera.aspect : 1
+    camera.updateProjectionMatrix()
+  }
   const values = {
     viewMap: main.texture,
     viewDepth: main.depthTexture,
@@ -101,9 +111,10 @@ export async function setup(canvas: HTMLCanvasElement, width: number) {
     uniforms.dusk.value = dusk
     uniforms.t.value = time
     uniforms.exposure.value = brightness * v(1.03, 1.12, 1.16)
-    const a = baseAngle + yaw,
-      b = basePitch + pitch
-    target.set(1, 2.22, 4.1)
+    const portrait = camera.aspect < 1
+    const a = baseAngle + yaw + (portrait ? 0.16 : 0),
+      b = basePitch + pitch + (portrait ? 0.25 : 0)
+    target.set(1, portrait ? 3.5 : 2.22, 4.1)
     camera.position
       .set(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b))
       .multiplyScalar(37.6512)
@@ -151,6 +162,7 @@ export async function setup(canvas: HTMLCanvasElement, width: number) {
     [-6.6, 5.7, 7.45],
   ].map((p) => new T.Vector3(...p))
   function viewport() {
+    const { width, height } = canvas
     const w = canvas.clientWidth,
       h = canvas.clientHeight
     const style = getComputedStyle(canvas)
@@ -193,5 +205,5 @@ export async function setup(canvas: HTMLCanvasElement, width: number) {
       node.hidden = x < 0 || x > canvas.clientWidth || y < 0 || y > canvas.clientHeight
     })
   }
-  return { draw, dispose, pick, locate }
+  return { resize, draw, dispose, pick, locate }
 }

@@ -34,8 +34,7 @@ html:has(.server-page dialog[open]) {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    min-height: clamp(550px, 60vw, 1040px);
+    min-height: min(60vw, 100svh, 1040px);
     padding: 0 7% 3%;
     transition: background 0.5s;
   }
@@ -68,18 +67,12 @@ html:has(.server-page dialog[open]) {
   header,
   nav,
   .brand,
-  nav a,
-  .bar,
-  .clock,
-  .clock button {
+  nav a {
     display: flex;
     align-items: center;
   }
-  header,
-  .bar {
-    justify-content: space-between;
-  }
   header {
+    justify-content: space-between;
     height: 82px;
     border-bottom: 1px solid #ffffff30;
   }
@@ -97,8 +90,25 @@ html:has(.server-page dialog[open]) {
   header a:hover {
     opacity: 0.75;
   }
-  .intro {
-    padding: 44px 0;
+  .server-info {
+    width: fit-content;
+    margin-block: auto;
+    padding: 36px 0;
+    pointer-events: none;
+  }
+  .bar {
+    --default: color-mix(in srgb, var(--sea), white 12%);
+    --accent-soft: var(--accent);
+    --accent-soft-foreground: var(--accent-foreground);
+    display: grid;
+    grid-template-columns: 5fr 3fr;
+    gap: 12px;
+    margin-top: 16px;
+    pointer-events: auto;
+  }
+  .belt img {
+    width: 24px;
+    image-rendering: pixelated;
   }
   h1 {
     font-size: clamp(50px, 6vw, 112px);
@@ -131,18 +141,22 @@ html:has(.server-page dialog[open]) {
     margin: 28px auto 18px;
   }
   .join-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 5fr 3fr;
     gap: 12px;
     margin-top: 20px;
   }
   .join-actions .address,
   .join-actions a {
+    width: 100%;
     pointer-events: auto;
     border-color: #ffffff40;
     background: #ffffff14;
     backdrop-filter: blur(12px);
     margin: 0;
+  }
+  .join-actions .address {
+    justify-content: space-between;
   }
   .join-actions a {
     height: auto;
@@ -152,32 +166,6 @@ html:has(.server-page dialog[open]) {
   }
   .join-actions a:hover {
     background: #ffffff30;
-  }
-  .bar {
-    font-size: 14px;
-  }
-  .clock button {
-    gap: 7px;
-  }
-  .clock {
-    background: #04192985;
-    backdrop-filter: blur(18px);
-    border: 1px solid #ffffff40;
-    padding: 4px;
-    border-radius: 99px;
-  }
-  .clock button {
-    cursor: pointer;
-    transition: 0.25s;
-    border-radius: 40px;
-    padding: 12px;
-  }
-  .clock button[aria-pressed='true'] {
-    background: white;
-    color: #142f43;
-  }
-  .clock button:hover {
-    box-shadow: inset 0 0 0 1px #ffffff80;
   }
   #join {
     text-align: center;
@@ -209,13 +197,22 @@ html:has(.server-page dialog[open]) {
       mask-composite: intersect;
     }
   }
+  .scroll-hint {
+    display: none;
+  }
   @media (max-width: 680px) {
     .ocean {
-      padding: 0 6% 22px;
-      min-height: 0;
+      min-height: 100svh;
+      padding: 0;
+    }
+    .scene {
+      flex: 1;
+      position: relative;
+      min-height: min(85vw, 55svh);
     }
     header {
       height: 62px;
+      margin-inline: 6%;
     }
     .brand {
       font-size: 17px;
@@ -227,36 +224,79 @@ html:has(.server-page dialog[open]) {
       display: none;
     }
     .island {
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: 82vw;
-      object-fit: cover;
-      object-position: 55% 50%;
-      mask-image: linear-gradient(#000 70%, transparent);
+      height: 100%;
+      object-position: center;
+      mask-image: linear-gradient(#000 78%, transparent);
+    }
+    img.island {
+      max-height: 94vw;
+      margin: auto;
+      object-position: 55% center;
+      mask-image: linear-gradient(transparent, #000 15%, #000 78%, transparent);
     }
     .ocean:after {
-      background: linear-gradient(#001429ab, transparent 19%);
+      background: linear-gradient(#001429bd, transparent 19%);
+    }
+    .server-info {
+      width: 100%;
+      min-height: calc(100svh / 3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 6% max(4px, env(safe-area-inset-bottom));
     }
     .intro {
-      padding: calc(78vw - 40px) 0 28px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: 16px;
     }
     h1 {
-      font-size: 11.4vw;
-      margin: 12px 0;
+      order: -1;
+      width: 100%;
+      font-size: min(11.4vw, 52px);
+      margin: 0 0 clamp(4px, 1svh, 12px);
     }
-    h1 br {
+    h1 br,
+    .join-actions a {
       display: none;
     }
-    .bar {
-      font-size: 12px;
+    .join-actions {
+      display: flex;
+      margin-top: clamp(6px, 1.5svh, 16px);
+      width: 100%;
     }
-    .clock button {
-      padding: 8px;
-      gap: 4px;
+    .join-actions .address {
+      gap: 8px;
+    }
+    .join-actions button {
+      min-width: 30%;
+    }
+    .bar {
+      grid-template-columns: 4fr 3fr;
+      margin-top: clamp(10px, 1.8svh, 18px);
+    }
+    .scroll-hint {
+      display: flex;
+      align-self: center;
+      color: inherit;
+      pointer-events: auto;
+      opacity: 0.6;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-hint svg {
+        animation: server-scroll 1.6s ease-in-out infinite alternate;
+      }
     }
     #join p {
       font-size: 14px;
+    }
+  }
+  @media (max-width: 340px) {
+    .server-info {
+      padding-inline: 4%;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -292,11 +332,6 @@ html:has(.server-page dialog[open]) {
   .ocean:has(.active) img.island {
     visibility: hidden;
   }
-  @media (max-width: 680px) {
-    .join-actions {
-      margin-top: 12px;
-    }
-  }
   .pins {
     position: absolute;
     inset: 0;
@@ -327,40 +362,6 @@ html:has(.server-page dialog[open]) {
     inset: 6px;
     background: #ffd066;
   }
-  .bar {
-    pointer-events: none;
-  }
-  .belt,
-  .clock {
-    pointer-events: auto;
-  }
-  .belt {
-    display: flex;
-    gap: 4px;
-    padding: 5px;
-    border-radius: 18px;
-    background: #061c3285;
-    border: 1px solid #ffffff40;
-    backdrop-filter: blur(12px);
-  }
-  .belt button,
-  .dismiss {
-    cursor: pointer;
-    border-radius: 13px;
-    padding: 10px;
-  }
-  .belt button:hover {
-    background: #ffffff30;
-  }
-  .belt img,
-  .caption img {
-    image-rendering: pixelated;
-    width: 30px;
-    transition: 0.2s;
-  }
-  .belt button:hover img {
-    transform: translateY(-5px) rotate(-8deg);
-  }
   dialog {
     margin: auto;
     background: var(--background);
@@ -384,6 +385,8 @@ html:has(.server-page dialog[open]) {
     background: #081321;
   }
   .dismiss {
+    cursor: pointer;
+    padding: 10px;
     position: absolute;
     top: 12px;
     right: 12px;
@@ -406,22 +409,10 @@ html:has(.server-page dialog[open]) {
     font-size: 23px;
   }
   .caption img {
+    image-rendering: pixelated;
     width: 46px;
   }
   @media (max-width: 680px) {
-    .belt {
-      gap: 0;
-      padding: 3px;
-    }
-    .belt img {
-      width: 23px;
-    }
-    .belt button {
-      padding: 8px;
-    }
-    .clock button {
-      padding: 9px;
-    }
     .caption {
       padding: 18px;
       gap: 12px;
@@ -435,5 +426,11 @@ html:has(.server-page dialog[open]) {
     .caption img {
       width: 32px;
     }
+  }
+}
+
+@keyframes server-scroll {
+  to {
+    transform: translateY(4px);
   }
 }
