@@ -1,3 +1,8 @@
+export const serverGroup = {
+  qqGroup: '1142331523',
+  qqGroupUrl: 'https://qm.qq.com/q/9ye8BNjJU4',
+}
+
 export const site = {
   nameZh: '来日创造',
   nameEn: 'LRCZ',

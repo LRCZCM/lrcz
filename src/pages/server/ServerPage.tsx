@@ -24,7 +24,7 @@ import { ServerStatus, ADDRESS as address } from './ServerStatus'
 import { useState, useEffect, useRef } from 'react'
 import serverIcon from '@/assets/server-icon.svg'
 import { SiteFooter } from '@/components/SiteFooter'
-import { site } from '@/app/site'
+import { serverGroup, site } from '@/app/site'
 import day from './assets/day.avif'
 import sunset from './assets/sunset.avif'
 import night from './assets/night.avif'
@@ -123,7 +123,15 @@ export function ServerPage() {
               <img className="size-8" src={serverIcon} alt="" />
               {site.nameZh}
             </Link>
-            <nav>
+            <nav className="max-[380px]:text-sm">
+              <a
+                href={serverGroup.qqGroupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`加入 QQ 群 ${serverGroup.qqGroup}`}
+              >
+                QQ 群 <span className="max-[500px]:hidden">{serverGroup.qqGroup}</span>
+              </a>
               <Link to="/server/guide">玩家指南</Link>
               <a href="#join">如何加入</a>
               <Link to="/lcml">
