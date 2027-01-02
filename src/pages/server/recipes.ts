@@ -1,10 +1,19 @@
-// 取自 26.4.1 四季谷 CraftEngine 配置和 LcToolBelt 工作台配方。工作台从左到右逐行排列，空字符串留空。
+// 取自 26.4.1 四季谷、末地 CraftEngine 配置和 LcToolBelt 工作台配方。工作台从左到右逐行排列，空字符串留空。
 type Recipe = {
   type: 'shaped' | 'shapeless' | 'smithing_transform'
   slots: string[]
   count: number
 }
 export const names: Record<string, string> = {
+  'end/iron_hammer': '铁锻造锤',
+  'end/blossom_berry': '花莓浆果',
+  'end/blossom_berry_seed': '花莓浆果种子',
+  'end/amber_root_raw': '生琥珀根',
+  'end/amber_root_seed': '琥珀根种子',
+  'end/chorus_mushroom_raw': '生紫颂菇',
+  'end/chorus_mushroom_seed': '紫颂菇种子',
+  'end/shadow_berry': '黯影浆果',
+  'end/shadow_berry_seeds': '黯影浆果种子',
   copper_watering_can: '铜水壶',
   iron_watering_can: '铁水壶',
   gold_watering_can: '金水壶',
@@ -69,6 +78,15 @@ export const names: Record<string, string> = {
   pouch: '皮带袋',
 }
 export const recipes: Record<string, Recipe> = {
+  'end/iron_hammer': {
+    type: 'shaped',
+    slots: ['iron_ingot', '', 'iron_ingot', 'iron_ingot', 'stick', 'iron_ingot', '', 'stick', ''],
+    count: 1,
+  },
+  'end/blossom_berry_seed': { type: 'shapeless', slots: ['end/blossom_berry'], count: 1 },
+  'end/amber_root_seed': { type: 'shapeless', slots: ['end/amber_root_raw'], count: 1 },
+  'end/chorus_mushroom_seed': { type: 'shapeless', slots: ['end/chorus_mushroom_raw'], count: 1 },
+  'end/shadow_berry_seeds': { type: 'shapeless', slots: ['end/shadow_berry'], count: 4 },
   copper_watering_can: {
     type: 'shaped',
     slots: [

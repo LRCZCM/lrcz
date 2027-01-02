@@ -42,7 +42,7 @@ export function Recipe({ id }: { id: string }) {
             >
               <img
                 className="w-full"
-                src={'/server-guide/items/' + item + '.webp'}
+                src={'/server-guide/items/' + item + (item.startsWith('end/') ? '.png' : '.webp')}
                 alt={names[item]}
               />
               <span
