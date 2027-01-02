@@ -146,6 +146,12 @@ LcInputLib 去掉最后一行即可。新插件照此加一个任务，并在伪
 
 lrcz、LCML-release、LcPlugins 三个仓库各加一个：Settings → Webhooks → Add webhook，Payload URL `https://jenkins.lrcz.com/github-webhook/`，Content type `application/json`，事件只选 push。
 
+### 轮询兜底
+
+在网站任务和 LcPlugins 文件夹的每个插件任务中，同时保留 GitHub Hook 并勾选「轮询 SCM」，日程填 `H/15 * * * *`。Jenkins 按任务错开，每 15 分钟检查一次，有符合分支和路径条件的改动才构建。新建任务也要配置这两项。不要选「定期构建」，否则没有改动也会发版。
+
+推送后没有触发时，先看 GitHub Webhook 的 Recent Deliveries，再看 Jenkins 任务的 GitHub Hook Log 和 Git Polling Log。若投递返回 522 且反向代理没有收到请求，检查 ESA 回源连接。轮询需要 Jenkins 能主动访问 GitHub，检出失败时也要检查服务器到 GitHub 的连接。
+
 ### 8. 首次运行与验收
 
 1. 每个任务手动“立即构建”一次。Jenkins 判断有无改动时，用的是上一次构建记下的仓库地址与凭据；没有构建记录，或改了任务的仓库地址、凭据之后，都要先手动构建一次，Webhook 才能正常触发。
