@@ -7,7 +7,8 @@ const methods = {
 }
 
 export function Recipe({ id }: { id: string }) {
-  const { type, slots, count } = recipes[id]
+  const { type, slots, count, output } = recipes[id]
+  const outId = output ?? id
   const smith = type === 'smithing_transform'
   const materials = [...new Set(slots.filter(Boolean))].map(
     (item) => names[item] + ' × ' + slots.filter((value) => value === item).length,
@@ -22,7 +23,7 @@ export function Recipe({ id }: { id: string }) {
           src={'/server-guide/items/' + (smith ? 'smithing' : 'crafting_table') + '.webp'}
           alt={methods[type]}
         />
-        {[...slots, id].map((item, i) => {
+        {[...slots, outId].map((item, i) => {
           if (!item) return null
           // 客户端 GUI 原始像素坐标，产物槽比普通格宽。
           const result = i === slots.length
@@ -57,7 +58,7 @@ export function Recipe({ id }: { id: string }) {
       </div>
       <figcaption className="min-w-0 flex-1 basis-44 text-sm leading-6">
         <strong>
-          {names[id]}
+          {names[outId]}
           {count > 1 ? ' × ' + count : ''}
         </strong>
         <div className="text-muted">{methods[type]}</div>
